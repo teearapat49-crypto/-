@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ขี้เกียจท่องศัพท์ - พจนานุกรม & ท่องศัพท์ 2,600+ คำ (A-Z)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Prompt', 'sans-serif'],
+                        thai: ['Prompt', 'Sarabun', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 3D Flashcard Flip Mechanics */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Pulse animation for audio playing */
+        @keyframes soundWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .audio-playing {
+            animation: soundWave 0.6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-thai transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between h-16 gap-2">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetAllFilters(); switchMode('dictionary');">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                        <i class="fa-solid fa-book-bookmark text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="font-bold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+                                ขี้เกียจท่องศัพท์
+                            </h1>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 rounded-md">A-Z</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">พจนานุกรม & ท่องศัพท์ 2,600+ คำ + Live API</p>
+                    </div>
+                </div>
+
+                <!-- Controls: Accent, Speed, Theme -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Accent Switcher -->
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-700/70 rounded-lg p-1 text-xs font-medium">
+                        <button id="btn-accent-us" onclick="setAccent('en-US')" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-sm transition">
+                            🇺🇸 US
+                        </button>
+                        <button id="btn-accent-uk" onclick="setAccent('en-GB')" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition">
+                            🇬🇧 UK
+                        </button>
+                    </div>
+
+                    <!-- Speech Rate Toggle -->
+                    <button id="btn-speed" onclick="toggleSpeed()" title="ปรับความเร็วเสียงอ่าน" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition">
+                        <i class="fa-solid fa-gauge-high text-indigo-500"></i>
+                        <span id="speed-label">1.0x</span>
+                    </button>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="btn-theme" onclick="toggleTheme()" title="สลับโหมดมืด/สว่าง" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 transition">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Progress & Stats Cards -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-database text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">คลังศัพท์ทั้งหมด</p>
+                    <p id="stat-total" class="text-lg sm:text-2xl font-bold text-slate-800 dark:text-white">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-circle-check text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">จำได้แล้ว</p>
+                    <p class="text-lg sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                        <span id="stat-mastered">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-500 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-star text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">คำที่ติดดาว</p>
+                    <p id="stat-favorites" class="text-lg sm:text-2xl font-bold text-amber-500">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Navigation Tabs -->
+        <div class="flex justify-center mb-6">
+            <div class="inline-flex bg-slate-200/70 dark:bg-slate-800 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+                <button id="tab-dict" onclick="switchMode('dictionary')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>พจนานุกรม (Dictionary)</span>
+                </button>
+                <button id="tab-flashcard" onclick="switchMode('flashcard')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                    <i class="fa-solid fa-clone"></i>
+                    <span>แฟลชการ์ด (Flashcards)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 1: DICTIONARY MODE ==================== -->
+        <section id="view-dictionary" class="space-y-5">
+            <!-- Search & Filters Panel -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row gap-3">
+                    <!-- Search Input + Live Online Search Button -->
+                    <div class="relative flex-1 flex gap-2">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="search-input" oninput="handleSearch()" onkeydown="if(event.key==='Enter') triggerLiveOnlineSearch()" placeholder="พิมพ์คำศัพท์อังกฤษ หรือ คำแปลภาษาไทย..." 
+                                class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base transition">
+                            <button id="btn-clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </button>
+                        </div>
+                        <button onclick="triggerLiveOnlineSearch()" title="ค้นหาคำศัพท์เพิ่มเติมจากพจนานุกรมออนไลน์" class="px-4 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-2 shrink-0 shadow-sm transition">
+                            <i class="fa-solid fa-globe"></i>
+                            <span class="hidden sm:inline">ค้นหาออนไลน์</span>
+                        </button>
+                    </div>
+
+                    <!-- Status Filters -->
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                        <button onclick="setStatusFilter('all')" id="filter-status-all" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-600 text-white whitespace-nowrap transition">
+                            ทั้งหมด
+                        </button>
+                        <button onclick="setStatusFilter('favorites')" id="filter-status-favorites" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 whitespace-nowrap transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-amber-400"></i> ติดดาว
+                        </button>
+                        <button onclick="setStatusFilter('unmastered')" id="filter-status-unmastered" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 whitespace-nowrap transition">
+                            ยังไม่จำ
+                        </button>
+                        <button onclick="setStatusFilter('mastered')" id="filter-status-mastered" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 whitespace-nowrap transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-check text-emerald-500"></i> จำได้แล้ว
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div>
+                    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">หมวดหมู่คำศัพท์ที่ใช้บ่อย:</p>
+                    <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Alphabet A-Z Filter Bar with Word Counts -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">ตัวอักษรเริ่มต้น (A-Z ตัวละ 100+ คำ):</p>
+                        <span class="text-[11px] text-indigo-600 dark:text-indigo-400">คลิกที่การ์ดเพื่อดูคำอ่าน IPA & ประโยคตัวอย่าง</span>
+                    </div>
+                    <div id="alphabet-filters" class="flex flex-wrap gap-1.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <p>แสดงคำศัพท์ <span id="result-count" class="font-bold text-indigo-600 dark:text-indigo-400">0</span> คำ</p>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs">แสดงหน้าละ:</span>
+                    <select id="items-per-page" onchange="changePageSize()" class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none">
+                        <option value="30">30 คำ</option>
+                        <option value="50" selected>50 คำ</option>
+                        <option value="100">100 คำ</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Dictionary Cards Grid -->
+            <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty State + Online Search Prompt -->
+            <div id="empty-state" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-500 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">ไม่พบคำนี้ในคลังศัพท์ออฟไลน์</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">คุณสามารถค้นหาคำนี้จากพจนานุกรมออนไลน์ (Free Dictionary API) และบันทึกเข้าคลังของคุณได้ทันที</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="triggerLiveOnlineSearch()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center gap-2 shadow-sm transition">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        <span>ค้นหาออนไลน์คำว่า "<span id="empty-search-term"></span>"</span>
+                    </button>
+                    <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-200 transition">
+                        ล้างตัวกรองทั้งหมด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="pagination-controls" class="flex flex-wrap items-center justify-center gap-2 pt-4 pb-8">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: FLASHCARD MODE ==================== -->
+        <section id="view-flashcard" class="hidden max-w-2xl mx-auto space-y-6 pb-10">
+            <!-- Deck Filter Controls -->
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-5">
+                    <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">เลือกชุดคำศัพท์ / หมวดหมู่:</label>
+                    <select id="fc-deck-select" onchange="initFlashcardDeck()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">ทั้งหมด (All 2,600+ Words)</option>
+                        <option value="unmastered">เฉพาะคำที่ยังไม่จำ (Unmastered)</option>
+                        <option value="favorites">เฉพาะคำที่ติดดาว (Favorites ⭐)</option>
+                        <optgroup label="แยกตามหมวดหมู่" id="fc-category-options"></optgroup>
+                    </select>
+                </div>
+
+                <div class="sm:col-span-4">
+                    <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">กรองตัวอักษร (A-Z):</label>
+                    <select id="fc-letter-select" onchange="initFlashcardDeck()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="ALL">ทุกตัวอักษร (A-Z)</option>
+                    </select>
+                </div>
+
+                <div class="sm:col-span-3">
+                    <button onclick="shuffleFlashcards()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-sm font-medium transition">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>สุ่มการ์ด</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Deck Progress Bar -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <span>ความคืบหน้าชุดปัจจุบัน</span>
+                    <span id="fc-counter">0 / 0</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="fc-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- 3D Flashcard -->
+            <div id="fc-card-wrapper" class="perspective-1000 w-full h-96 cursor-pointer select-none" onclick="flipFlashcard()">
+                <div id="fc-card-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                    
+                    <!-- FRONT OF CARD -->
+                    <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-800 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span id="fc-category-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300">
+                                หมวดหมู่
+                            </span>
+                            <button id="fc-fav-btn" onclick="event.stopPropagation(); toggleCurrentFcFavorite()" class="w-10 h-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-xl text-slate-300 transition">
+                                <i class="fa-solid fa-star"></i>
+                            </button>
+                        </div>
+
+                        <div class="text-center my-auto space-y-2">
+                            <span id="fc-pos" class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-mono">
+                                n.
+                            </span>
+                            <h2 id="fc-word" class="text-4xl sm:text-5xl font-bold text-slate-800 dark:text-white tracking-tight font-sans">
+                                Word
+                            </h2>
+                            <p id="fc-ipa" class="text-sm font-mono text-indigo-500 dark:text-indigo-400 h-5">
+                                <!-- IPA loaded dynamically -->
+                            </p>
+                            <div class="pt-2">
+                                <button onclick="event.stopPropagation(); speakCurrentFcWord()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm shadow-md shadow-indigo-500/25 active:scale-95 transition">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <span>ฟังเสียงอ่าน (S)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-xs text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>แตะที่การ์ดเพื่อดูคำแปล (หรือกด Spacebar)</span>
+                        </div>
+                    </div>
+
+                    <!-- BACK OF CARD -->
+                    <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-800 dark:to-slate-900 rounded-3xl border-2 border-indigo-200 dark:border-indigo-800/60 shadow-lg p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-700 pb-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="fc-back-word" class="font-bold text-lg text-indigo-600 dark:text-indigo-400 font-sans">Word</span>
+                                <span id="fc-back-pos" class="text-xs text-slate-500 font-mono">(n.)</span>
+                                <span id="fc-back-ipa" class="text-xs text-slate-400 font-mono"></span>
+                            </div>
+                            <button onclick="event.stopPropagation(); speakCurrentFcWord()" class="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center hover:bg-indigo-200 transition shrink-0">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                        </div>
+
+                        <div class="my-auto space-y-4 text-center py-2">
+                            <div>
+                                <p class="text-xs text-slate-400 mb-1">ความหมายภาษาไทย</p>
+                                <h3 id="fc-meaning" class="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white">
+                                    คำแปลภาษาไทย
+                                </h3>
+                            </div>
+
+                            <!-- Live API Example & Definition Box -->
+                            <div class="bg-white/90 dark:bg-slate-800/90 rounded-2xl p-4 border border-slate-200/60 dark:border-slate-700 text-left space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-500">ตัวอย่าง & คำอธิบาย (Live API)</span>
+                                    <button id="fc-ex-audio-btn" onclick="event.stopPropagation(); speakCurrentFcExample()" title="ฟังเสียงประโยคตัวอย่าง" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 flex items-center justify-center hover:bg-indigo-100 transition">
+                                        <i class="fa-solid fa-volume-low text-xs"></i>
+                                    </button>
+                                </div>
+                                <p id="fc-api-def" class="text-xs text-slate-500 dark:text-slate-400 italic">
+                                    กำลังโหลดข้อมูลเพิ่มเติม...
+                                </p>
+                                <p id="fc-example-en" class="text-sm font-medium text-slate-700 dark:text-slate-200 font-sans">
+                                    <!-- Example sentence -->
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-xs text-slate-400 pt-1">
+                            <span>แตะเพื่อพลิกกลับด้านหน้า</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcard Empty State -->
+            <div id="fc-empty" class="hidden text-center py-16 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-face-smile-beam text-4xl text-emerald-500 mb-3"></i>
+                <h3 class="text-lg font-bold">ไม่มีคำศัพท์ในตัวเลือกนี้</h3>
+                <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนหมวดหมู่หรือตัวอักษรเพื่อเริ่มท่องศัพท์</p>
+            </div>
+
+            <!-- Flashcard Action Controls -->
+            <div id="fc-controls" class="space-y-3">
+                <div class="flex justify-center">
+                    <button id="fc-master-btn" onclick="toggleCurrentFcMastered()" class="w-full sm:w-auto px-6 py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 border-2 transition-all">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span id="fc-master-text">ทำเครื่องหมายว่า "จำได้แล้ว"</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <button onclick="prevFlashcard()" class="py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>ก่อนหน้า</span>
+                    </button>
+                    <button onclick="flipFlashcard()" class="py-3.5 px-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <i class="fa-solid fa-repeat"></i>
+                        <span>พลิกการ์ด</span>
+                    </button>
+                    <button onclick="nextFlashcard()" class="py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-500/20 transition active:scale-95">
+                        <span>ถัดไป</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== WORD DETAIL MODAL (LIVE API + CACHE) ==================== -->
+    <div id="word-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="closeWordModal(event)">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-xl rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <h2 id="modal-word" class="text-2xl sm:text-3xl font-bold font-sans tracking-tight">Word</h2>
+                        <span id="modal-pos" class="px-2.5 py-0.5 rounded-md bg-white/20 text-white text-xs font-mono">n.</span>
+                        <span id="modal-ipa" class="text-sm font-mono text-indigo-100">/wɜːrd/</span>
+                    </div>
+                    <p id="modal-meaning" class="text-lg sm:text-xl font-semibold text-amber-300 mt-1">คำแปลภาษาไทย</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="modal-speak-btn" onclick="speakModalWord()" title="ฟังเสียงเจ้าของภาษา / TTS" class="w-11 h-11 rounded-2xl bg-white text-indigo-600 hover:bg-indigo-50 flex items-center justify-center text-lg shadow-md transition active:scale-95">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button onclick="closeWordModal()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+                <!-- Loading State -->
+                <div id="modal-loading" class="py-10 text-center space-y-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-indigo-500"></i>
+                    <p class="text-slate-500 dark:text-slate-400">กำลังดึงข้อมูลเชิงลึกจาก Free Dictionary API...</p>
+                </div>
+
+                <!-- Loaded Content -->
+                <div id="modal-content" class="hidden space-y-5">
+                    <!-- Save Custom Word Banner (Shown for Online Search results not in DB) -->
+                    <div id="modal-save-custom-box" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 flex items-center justify-between gap-3">
+                        <div class="text-xs text-amber-800 dark:text-amber-200">
+                            <p class="font-semibold">คำศัพท์ใหม่จากการค้นหาออนไลน์</p>
+                            <p>บันทึกคำนี้ลงในคลังศัพท์ส่วนตัวของคุณเพื่อท่องจำภายหลัง</p>
+                        </div>
+                        <button onclick="saveCustomWordToDB()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shrink-0 transition">
+                            + บันทึกเข้าคลัง
+                        </button>
+                    </div>
+
+                    <!-- Meanings & Examples List -->
+                    <div id="modal-definitions" class="space-y-4">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Synonyms & Antonyms -->
+                    <div id="modal-synonyms-box" class="hidden pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                        <p class="text-xs font-semibold text-slate-500 uppercase">คำเหมือน (Synonyms):</p>
+                        <div id="modal-synonyms" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                <span id="modal-source-badge" class="text-[11px] text-slate-400">
+                    <i class="fa-solid fa-bolt text-amber-400"></i> Hybrid Offline + Free Dictionary API
+                </span>
+                <div id="modal-user-actions" class="flex items-center gap-2">
+                    <button id="modal-fav-btn" onclick="toggleModalFavorite()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-star"></i> <span>ติดดาว</span>
+                    </button>
+                    <button id="modal-master-btn" onclick="toggleModalMastered()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-circle-check"></i> <span>จำได้แล้ว</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-800 dark:bg-slate-700 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2.5 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-indigo-400"></i>
+        <span id="toast-msg">ข้อความแจ้งเตือน</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: 2,600+ A-Z DATABASE & ENGINE ==================== -->
+    <script>
+        // =========================================================================
+        // 1. หมวดหมู่คำศัพท์หลัก (Categories)
+        // =========================================================================
+        const CATEGORY_META = {
+            all:    { name: 'ทุกหมวดหมู่', icon: 'fa-border-all' },
+            daily:  { name: 'ชีวิตประจำวัน (Daily Life)', icon: 'fa-house' },
+            verbs:  { name: 'คำกริยาพื้นฐาน (Core Verbs)', icon: 'fa-bolt' },
+            adj:    { name: 'คำคุณศัพท์ (Adjectives)', icon: 'fa-sparkles' },
+            work:   { name: 'งาน & ธุรกิจ (Work & Business)', icon: 'fa-briefcase' },
+            travel: { name: 'การเดินทาง (Travel & Places)', icon: 'fa-plane' },
+            food:   { name: 'อาหาร & เครื่องดื่ม (Food)', icon: 'fa-utensils' },
+            health: { name: 'สุขภาพ & ร่างกาย (Health)', icon: 'fa-heart-pulse' },
+            people: { name: 'ผู้คน & สังคม (People)', icon: 'fa-users' },
+            nature: { name: 'ธรรมชาติ & เวลา (Nature)', icon: 'fa-cloud-sun' },
+            tech:   { name: 'เทคโนโลยี & การศึกษา (Tech & Edu)', icon: 'fa-laptop-code' }
+        };
+
+        // =========================================================================
+        // 2. คลังคำศัพท์ขนาดใหญ่ 2,600+ คำ (A-Z ตัวอักษรละ 100+ คำ)
+        // รูปแบบข้อมูลย่อ: "word|pos|คำแปลไทย|category_key"
+        // =========================================================================
+        const COMPACT_VOCAB_AZ = {
+            A: [
+                "abandon|v.|ละทิ้ง, ปล่อยปละละเลย|verbs","ability|n.|ความสามารถ|work","able|adj.|สามารถ|adj","about|prep.|เกี่ยวกับ, ประมาณ|daily","above|prep.|เหนือ, ข้างบน|daily",
+                "abroad|adv.|ในต่างประเทศ|travel","absence|n.|การขาด, การไม่อยู่|work","absent|adj.|ไม่อยู่, ขาดเรียน/งาน|adj","absolute|adj.|โดยสิ้นเชิง, แท้จริง|adj","absorb|v.|ดูดซับ, ซึมซับ|nature",
+                "abstract|adj.|ที่เป็นนามธรรม|tech","abundant|adj.|อุดมสมบูรณ์, มากมาย|nature","abuse|n.|การใช้ในทางที่ผิด, การทารุณ|people","academic|adj.|เกี่ยวกับวิชาการ|tech","accent|n.|สำเนียง, การเน้นเสียง|people",
+                "accept|v.|ยอมรับ|verbs","access|n.|การเข้าถึง|tech","accident|n.|อุบัติเหตุ|travel","accommodation|n.|ที่พักอาศัย|travel","accompany|v.|ไปเป็นเพื่อน, มากับ|people",
+                "accomplish|v.|ทำสำเร็จ, บรรลุผล|work","according to|prep.|ตามที่, อ้างอิงจาก|work","account|n.|บัญชี, รายงาน|work","accountant|n.|นักบัญชี|work","accurate|adj.|แม่นยำ, ถูกต้อง|adj",
+                "accuse|v.|กล่าวหา|people","ache|n.|อาการปวด|health","achieve|v.|บรรลุผลสำเร็จ|verbs","achievement|n.|ความสำเร็จ, ผลงาน|work","acid|n.|กรด|nature",
+                "acknowledge|v.|ยอมรับ, ตอบรับ|work","acquire|v.|ได้รับ, หามาได้|work","across|prep.|ข้าม, ฝั่งตรงข้าม|travel","act|v.|แสดง, กระทำ|verbs","action|n.|การกระทำ|daily",
+                "active|adj.|กระตือรือร้น, คล่องแคล่ว|adj","activity|n.|กิจกรรม|daily","actor|n.|นักแสดงชาย|people","actress|n.|นักแสดงหญิง|people","actual|adj.|แท้จริง|adj",
+                "adapt|v.|ปรับตัว|verbs","add|v.|เพิ่ม, บวก|verbs","addition|n.|การเพิ่มเติม, การบวก|tech","additional|adj.|เพิ่มเติม|adj","address|n.|ที่อยู่|daily",
+                "adequate|adj.|เพียงพอ, เหมาะสม|adj","adjust|v.|ปรับเปลี่ยน, ปรับตัว|verbs","administration|n.|การบริหารจัดการ|work","admire|v.|ชื่นชม|verbs","admit|v.|ยอมรับสารภาพ|verbs",
+                "adopt|v.|รับมาเลี้ยง, นำมาใช้|people","adult|n.|ผู้ใหญ่|people","advance|n.|ความก้าวหน้า|work","advanced|adj.|ขั้นสูง, ก้าวหน้า|tech","advantage|n.|ข้อได้เปรียบ, ข้อดี|work",
+                "adventure|n.|การผจญภัย|travel","advertise|v.|โฆษณา|work","advertisement|n.|โฆษณา|work","advice|n.|คำแนะนำ|daily","advise|v.|แนะนำ|verbs",
+                "affair|n.|ธุระ, เรื่องราว|work","affect|v.|ส่งผลกระทบ|verbs","affection|n.|ความรักใคร่เอ็นดู|people","afford|v.|มีกำลังซื้อ, สามารถจ่ายได้|verbs","afraid|adj.|กลัว|adj",
+                "after|prep.|หลังจาก|nature","afternoon|n.|ตอนบ่าย|nature","again|adv.|อีกครั้ง|daily","against|prep.|ต่อต้าน, พิง|daily","age|n.|อายุ, ยุคสมัย|people",
+                "agency|n.|ตัวแทน, สำนักงาน|work","agenda|n.|วาระการประชุม|work","agent|n.|ตัวแทน, นายหน้า|work","aggressive|adj.|ก้าวร้าว, รุนแรง|adj","ago|adv.|ที่ผ่านมาแล้ว|nature",
+                "agree|v.|เห็นด้วย|verbs","agreement|n.|ข้อตกลง, สัญญา|work","agriculture|n.|เกษตรกรรม|nature","ahead|adv.|ข้างหน้า, ล่วงหน้า|travel","aid|n.|ความช่วยเหลือ|health",
+                "aim|n.|เป้าหมาย, จุดมุ่งหมาย|work","air|n.|อากาศ|nature","aircraft|n.|อากาศยาน, เครื่องบิน|travel","airline|n.|สายการบิน|travel","airport|n.|สนามบิน|travel",
+                "alarm|n.|สัญญาณเตือนภัย, นาฬิกาปลุก|daily","album|n.|อัลบั้ม|daily","alcohol|n.|เครื่องดื่มแอลกอฮอล์|food","alert|adj.|ตื่นตัว, ระมัดระวัง|adj","alien|n.|คนต่างด้าว, มนุษย์ต่างดาว|tech",
+                "alike|adj.|คล้ายคลึงกัน|adj","alive|adj.|มีชีวิตอยู่|health","all|pron.|ทั้งหมด|daily","allergy|n.|โรคภูมิแพ้|health","allow|v.|อนุญาต|verbs",
+                "almost|adv.|เกือบจะ|daily","alone|adj.|ลำพัง, คนเดียว|adj","along|prep.|ไปตาม, ด้วยกัน|travel","aloud|adv.|เสียงดัง|daily","alphabet|n.|ตัวอักษร|tech"
+            ],
+            B: [
+                "baby|n.|ทารก|people","back|n.|หลัง, ด้านหลัง|health","background|n.|ภูมิหลัง, พื้นหลัง|people","backpack|n.|กระเป๋าเป้|travel","backward|adv.|ถอยหลัง|travel",
+                "bacteria|n.|แบคทีเรีย, เชื้อโรค|health","bad|adj.|แย่, เลว|adj","badly|adv.|อย่างเลวร้าย, อย่างมาก|daily","bag|n.|กระเป๋า, ถุง|daily","baggage|n.|สัมภาระเดินทาง|travel",
+                "bake|v.|อบ (ขนม)|food","balance|n.|ความสมดุล, ยอดคงเหลือ|work","balcony|n.|ระเบียง|daily","ball|n.|ลูกบอล|daily","balloon|n.|ลูกโป่ง|daily",
+                "ban|v.|ห้าม, สั่งห้าม|work","banana|n.|กล้วย|food","band|n.|วงดนตรี, สายรัด|daily","bandage|n.|ผ้าพันแผล|health","bank|n.|ธนาคาร, ริมฝั่งแม่น้ำ|work",
+                "bankrupt|adj.|ล้มละลาย|work","bar|n.|แท่ง, บาร์เครื่องดื่ม|food","barbecue|n.|บาร์บีคิว|food","barber|n.|ช่างตัดผมชาย|people","bare|adj.|เปลือยเปล่า|adj",
+                "bargain|n.|สินค้าราคาถูก, การต่อรองราคา|work","bark|v.|เห่า|nature","barn|n.|โรงนา|nature","barrier|n.|อุปสรรค, เครื่องกีดขวาง|travel","base|n.|ฐาน, พื้นฐาน|work",
+                "basic|adj.|พื้นฐาน|adj","basically|adv.|โดยพื้นฐานแล้ว|daily","basket|n.|ตะกร้า|daily","basketball|n.|บาสเกตบอล|daily","bat|n.|ค้างคาว, ไม้ตีบอล|nature",
+                "bath|n.|การอาบน้ำในอ่าง|daily","bathroom|n.|ห้องน้ำ|daily","battery|n.|แบตเตอรี่|tech","battle|n.|การต่อสู้, สมรภูมิ|people","bay|n.|อ่าว|nature",
+                "beach|n.|ชายหาด|travel","bean|n.|ถั่ว|food","bear|n.|หมี|nature","beard|n.|หนวดเครา|health","beat|v.|ตี, เอาชนะ, เต้น(หัวใจ)|verbs",
+                "beautiful|adj.|สวยงาม|adj","beauty|n.|ความงาม|people","because|conj.|เพราะว่า|daily","become|v.|กลายเป็น|verbs","bed|n.|เตียงนอน|daily",
+                "bedroom|n.|ห้องนอน|daily","bee|n.|ผึ้ง|nature","beef|n.|เนื้อวัว|food","beer|n.|เบียร์|food","before|prep.|ก่อน|nature",
+                "beg|v.|ขอร้อง, อ้อนวอน|verbs","begin|v.|เริ่มต้น|verbs","beginning|n.|จุดเริ่มต้น|nature","behave|v.|ประพฤติตัว|verbs","behavior|n.|พฤติกรรม|people",
+                "behind|prep.|ข้างหลัง|daily","belief|n.|ความเชื่อ|people","believe|v.|เชื่อ|verbs","bell|n.|กระดิ่ง, กริ่ง|daily","belong|v.|เป็นของ|verbs",
+                "below|prep.|ข้างล่าง, ต่ำกว่า|daily","belt|n.|เข็มขัด|daily","bench|n.|ม้านั่งยาว|daily","bend|v.|งอ, โค้ง|verbs","beneath|prep.|ภายใต้|daily",
+                "benefit|n.|ผลประโยชน์, สวัสดิการ|work","berry|n.|ผลไม้ตระกูลเบอร์รี|food","beside|prep.|ข้างๆ|daily","best|adj.|ดีที่สุด|adj","bet|v.|พนัน|verbs",
+                "better|adj.|ดีกว่า|adj","between|prep.|ระหว่าง|daily","beverage|n.|เครื่องดื่ม|food","beyond|prep.|เกินกว่า, ไกลออกไป|travel","bicycle|n.|รถจักรยาน|travel",
+                "big|adj.|ใหญ่|adj","bike|n.|จักรยาน, มอเตอร์ไซค์|travel","bill|n.|บิลค่าอาหาร, ใบแจ้งหนี้|food","billion|n.|พันล้าน|work","bin|n.|ถังขยะ|daily",
+                "biology|n.|ชีววิทยา|tech","bird|n.|นก|nature","birth|n.|การเกิด|people","birthday|n.|วันเกิด|people","biscuit|n.|ขนมปังกรอบ, บิสกิต|food",
+                "bit|n.|ชิ้นเล็กน้อย|daily","bite|v.|กัด|verbs","bitter|adj.|ขม|food","black|adj.|สีดำ|adj","blade|n.|ใบมีด|daily",
+                "blame|v.|ตำหนิ, โทษ|verbs","blank|adj.|ว่างเปล่า|adj","blanket|n.|ผ้าห่ม|daily","bleed|v.|เลือดออก|health","blind|adj.|ตาบอด|health"
+            ],
+            C: [
+                "cabbage|n.|กะหล่ำปลี|food","cabin|n.|กระท่อม, ห้องโดยสาร|travel","cabinet|n.|ตู้เก็บของ, คณะรัฐมนตรี|daily","cable|n.|สายเคเบิล, สายไฟ|tech","cafe|n.|ร้านกาแฟ, คาเฟ่|food",
+                "cage|n.|กรง|nature","cake|n.|เค้ก|food","calculate|v.|คำนวณ|verbs","calendar|n.|ปฏิทิน|daily","call|v.|โทร, เรียก|verbs",
+                "calm|adj.|สงบ, ใจเย็น|adj","camera|n.|กล้องถ่ายรูป|tech","camp|n.|ค่ายพักแรม|travel","campaign|n.|แคมเปญ, การรณรงค์|work","campus|n.|บริเวณมหาวิทยาลัย|tech",
+                "can|v.|สามารถ|verbs","cancel|v.|ยกเลิก|verbs","cancer|n.|โรคมะเร็ง|health","candidate|n.|ผู้สมัคร|work","candle|n.|เทียนไข|daily",
+                "candy|n.|ลูกอม|food","cap|n.|หมวกแก๊ป, ฝาขวด|daily","capable|adj.|มีความสามารถ|adj","capacity|n.|ความจุ, ศักยภาพ|work","capital|n.|เมืองหลวง, เงินทุน|travel",
+                "captain|n.|กัปตัน, หัวหน้าทีม|people","capture|v.|จับกุม, บันทึกภาพ|verbs","car|n.|รถยนต์|travel","card|n.|บัตร, การ์ด|daily","care|v.|ใส่ใจ, ดูแล|verbs",
+                "career|n.|อาชีพการงาน|work","careful|adj.|ระมัดระวัง|adj","careless|adj.|ประมาท, สะเพร่า|adj","carpet|n.|พรม|daily","carrot|n.|แครอท|food",
+                "carry|v.|ถือ, พกพา|verbs","cartoon|n.|การ์ตูน|daily","case|n.|กรณี, กล่องใส่ของ|work","cash|n.|เงินสด|work","cashier|n.|พนักงานเก็บเงิน|work",
+                "castle|n.|ปราสาท|travel","casual|adj.|ลำลอง, ไม่เป็นทางการ|adj","cat|n.|แมว|nature","catch|v.|จับ, ขึ้น(รถ)|verbs","category|n.|หมวดหมู่, ประเภท|tech",
+                "cause|v.|ก่อให้เกิด|verbs","caution|n.|ความระมัดระวัง|travel","cave|n.|ถ้ำ|nature","ceiling|n.|เพดาน|daily","celebrate|v.|เฉลิมฉลอง|verbs",
+                "celebration|n.|การเฉลิมฉลอง|people","cell|n.|เซลล์, ห้องขัง|health","center|n.|ศูนย์กลาง|travel","central|adj.|ที่เป็นศูนย์กลาง|adj","century|n.|ศตวรรษ (100 ปี)|nature",
+                "cereal|n.|ซีเรียลอาหารเช้า|food","ceremony|n.|พิธีการ|people","certain|adj.|แน่นอน, มั่นใจ|adj","certainly|adv.|อย่างแน่นอน|daily","certificate|n.|ใบประกาศนียบัตร|tech",
+                "chain|n.|โซ่, เครือข่ายร้านค้า|work","chair|n.|เก้าอี้|daily","chairman|n.|ประธานกรรมการ|work","challenge|n.|ความท้าทาย|work","champion|n.|แชมป์, ผู้ชนะเลิศ|people",
+                "chance|n.|โอกาส|daily","change|v.|เปลี่ยน|verbs","channel|n.|ช่องทีวี/ยูทูบ, ช่องทาง|tech","chapter|n.|บท (ในหนังสือ)|tech","character|n.|ตัวละคร, นิสัย|people",
+                "charge|v.|ชาร์จไฟ, คิดเงิน|verbs","charity|n.|การกุศล|people","charming|adj.|มีเสน่ห์|adj","chart|n.|แผนภูมิ, กราฟ|work","chase|v.|วิ่งไล่ตาม|verbs",
+                "chat|v.|พูดคุยแชท|tech","cheap|adj.|ราคาถูก|adj","cheat|v.|โกง, นอกใจ|verbs","check|v.|ตรวจสอบ|verbs","cheek|n.|แก้ม|health",
+                "cheer|v.|เชียร์, ให้กำลังใจ|verbs","cheerful|adj.|ร่าเริงแจ่มใส|adj","cheese|n.|ชีส, เนยแข็ง|food","chef|n.|หัวหน้าพ่อครัว|food","chemical|n.|สารเคมี|nature",
+                "chemistry|n.|เคมี|tech","cherry|n.|เชอร์รี|food","chest|n.|หน้าอก, หีบ|health","chew|v.|เคี้ยว|food","chicken|n.|เนื้อไก่|food",
+                "chief|n.|หัวหน้า|work","child|n.|เด็ก|people","childhood|n.|วัยเด็ก|people","chili|n.|พริก|food","chin|n.|คาง|health"
+            ],
+            D: [
+                "daily|adj.|ประจำวัน|daily","dairy|n.|ผลิตภัณฑ์จากนม|food","damage|n.|ความเสียหาย|work","damp|adj.|ชื้น|nature","dance|v.|เต้นรำ|verbs",
+                "danger|n.|อันตราย|travel","dangerous|adj.|อันตราย|adj","dare|v.|กล้า|verbs","dark|adj.|มืด|adj","darkness|n.|ความมืด|nature",
+                "data|n.|ข้อมูล|tech","database|n.|ฐานข้อมูล|tech","date|n.|วันที่, การนัดเดท|nature","daughter|n.|ลูกสาว|people","dawn|n.|รุ่งสาง|nature",
+                "day|n.|วัน|nature","daylight|n.|แสงแดดตอนกลางวัน|nature","dead|adj.|ตายแล้ว|adj","deadline|n.|กำหนดส่งงาน|work","deaf|adj.|หูหนวก|health",
+                "deal|n.|ข้อตกลงทางธุรกิจ|work","dear|adj.|ที่รัก, แพง|people","death|n.|ความตาย|health","debate|n.|การโต้วาที, การอภิปราย|people","debt|n.|หนี้สิน|work",
+                "decade|n.|ทศวรรษ (10 ปี)|nature","decay|v.|ผุพัง, เน่าเปื่อย|health","deceive|v.|หลอกลวง|verbs","decide|v.|ตัดสินใจ|verbs","decision|n.|การตัดสินใจ|work",
+                "declare|v.|ประกาศ|work","decorate|v.|ตกแต่ง|daily","decrease|v.|ลดลง|verbs","deep|adj.|ลึก|adj","deeply|adv.|อย่างลึกซึ้ง|daily",
+                "deer|n.|กวาง|nature","defeat|v.|เอาชนะ|verbs","defend|v.|ปกป้อง, ป้องกัน|verbs","define|v.|ให้นิยาม, กำหนด|tech","definite|adj.|แน่นอน, ชัดเจน|adj",
+                "definitely|adv.|อย่างแน่นอน|daily","definition|n.|คำจำกัดความ|tech","degree|n.|ปริญญา, องศา|tech","delay|n.|ความล่าช้า|travel","delete|v.|ลบ|tech",
+                "deliberate|adj.|โดยเจตนา, รอบคอบ|adj","delicate|adj.|บอบบาง, ละเอียดอ่อน|adj","delicious|adj.|อร่อย|food","delight|n.|ความปีติยินดี|people","deliver|v.|จัดส่ง|verbs",
+                "delivery|n.|การจัดส่งสินค้า|work","demand|n.|ความต้องการ|work","democracy|n.|ประชาธิปไตย|people","demonstrate|v.|สาธิต, แสดงให้เห็น|work","dentist|n.|ทันตแพทย์, หมอฟัน|health",
+                "deny|v.|ปฏิเสธ|verbs","department|n.|แผนก|work","departure|n.|การออกเดินทาง|travel","depend|v.|ขึ้นอยู่กับ|verbs","dependent|adj.|ที่ต้องพึ่งพา|adj",
+                "deposit|n.|เงินมัดจำ, การฝากเงิน|work","depressed|adj.|ซึมเศร้า, หดหู่|health","depression|n.|ภาวะซึมเศร้า|health","depth|n.|ความลึก|nature","describe|v.|อธิบาย, บรรยาย|verbs",
+                "description|n.|คำบรรยาย|tech","desert|n.|ทะเลทราย|nature","deserve|v.|สมควรได้รับ|verbs","design|v.|ออกแบบ|verbs","designer|n.|นักออกแบบ|work",
+                "desire|n.|ความปรารถนา|people","desk|n.|โต๊ะทำงาน, โต๊ะเรียน|daily","desperate|adj.|สิ้นหวัง, ต้องการอย่างมาก|adj","despite|prep.|ทั้งๆ ที่|daily","dessert|n.|ของหวาน|food",
+                "destination|n.|จุดหมายปลายทาง|travel","destroy|v.|ทำลาย|verbs","destruction|n.|การทำลายล้าง|nature","detail|n.|รายละเอียด|work","detailed|adj.|ละเอียด|adj",
+                "detect|v.|ตรวจจับ, ค้นพบ|tech","determination|n.|ความมุ่งมั่น|work","determine|v.|กำหนด, ตัดสินใจ|verbs","develop|v.|พัฒนา|verbs","development|n.|การพัฒนา|work",
+                "device|n.|อุปกรณ์|tech","devil|n.|ปีศาจ|people","diabetes|n.|โรคเบาหวาน|health","diagram|n.|แผนภาพ|tech","dial|v.|กดหมายเลขโทรศัพท์|tech",
+                "dialogue|n.|บทสนทนา|tech","diamond|n.|เพชร|daily","diary|n.|สมุดบันทึกประจำวัน|daily","dictionary|n.|พจนานุกรม|tech","die|v.|ตาย|verbs"
+            ],
+            E: [
+                "each|pron.|แต่ละ|daily","eager|adj.|กระตือรือร้น|adj","ear|n.|หู|health","early|adj.|เช้า, ก่อนเวลา|adj","earn|v.|หาเงิน, ได้รับ|verbs",
+                "earnest|adj.|จริงจัง, ตั้งใจจริง|adj","earth|n.|โลก, พื้นดิน|nature","earthquake|n.|แผ่นดินไหว|nature","ease|n.|ความง่ายดาย, ความสบาย|daily","easily|adv.|อย่างง่ายดาย|daily",
+                "east|n.|ทิศตะวันออก|nature","eastern|adj.|ทางตะวันออก|nature","easy|adj.|ง่าย|adj","eat|v.|กิน|verbs","economic|adj.|เกี่ยวกับเศรษฐกิจ|work",
+                "economics|n.|วิชาเศรษฐศาสตร์|tech","economy|n.|เศรษฐกิจ|work","edge|n.|ขอบ, ริม|daily","edit|v.|แก้ไข, ตัดต่อ|tech","edition|n.|ฉบับพิมพ์|tech",
+                "editor|n.|บรรณาธิการ|work","educate|v.|ให้การศึกษา|tech","education|n.|การศึกษา|tech","educational|adj.|เกี่ยวกับการศึกษา|tech","effect|n.|ผลกระทบ, ผลลัพธ์|work",
+                "effective|adj.|มีประสิทธิภาพ|adj","effectively|adv.|อย่างมีประสิทธิภาพ|work","efficient|adj.|มีประสิทธิภาพ (ประหยัดเวลา/แรง)|adj","effort|n.|ความพยายาม|work","egg|n.|ไข่|food",
+                "eggplant|n.|มะเขือยาว, มะเขือเปราะ|food","eight|n.|แปด|daily","either|pron.|อันใดอันหนึ่ง|daily","elbow|n.|ข้อศอก|health","elder|adj.|อาวุโสกว่า|people",
+                "elderly|adj.|สูงอายุ|people","elect|v.|เลือกตั้ง|people","election|n.|การเลือกตั้ง|people","electric|adj.|ที่ใช้ไฟฟ้า|tech","electrical|adj.|เกี่ยวกับไฟฟ้า|tech",
+                "electricity|n.|ไฟฟ้า|daily","electronic|adj.|อิเล็กทรอนิกส์|tech","elegant|adj.|สง่างาม|adj","element|n.|องค์ประกอบ, ธาตุ|nature","elephant|n.|ช้าง|nature",
+                "elevator|n.|ลิฟต์|travel","eleven|n.|สิบเอ็ด|daily","eliminate|v.|กำจัด, ตัดออก|verbs","else|adv.|อื่นๆ, อีก|daily","elsewhere|adv.|ที่อื่น|travel",
+                "email|n.|อีเมล|tech","embarrass|v.|ทำให้อาย|verbs","embarrassed|adj.|รู้สึกอับอาย, เขิน|adj","embassy|n.|สถานทูต|travel","embrace|v.|โอบกอด, ยอมรับ|verbs",
+                "emerge|v.|ปรากฏขึ้น, โผล่ออกมา|verbs","emergency|n.|เหตุฉุกเฉิน|health","emotion|n.|อารมณ์|people","emotional|adj.|เกี่ยวกับอารมณ์|adj","empathy|n.|ความเข้าใจความรู้สึกผู้อื่น|people",
+                "emphasis|n.|การเน้นย้ำ|work","emphasize|v.|เน้นย้ำ|verbs","empire|n.|จักรวรรดิ|people","employ|v.|จ้างงาน|work","employee|n.|พนักงาน, ลูกจ้าง|work",
+                "employer|n.|นายจ้าง|work","employment|n.|การจ้างงาน|work","empty|adj.|ว่างเปล่า|adj","enable|v.|ทำให้สามารถทำได้|tech","encounter|v.|เผชิญหน้า, พบเจอ|verbs",
+                "encourage|v.|ให้กำลังใจ, สนับสนุน|verbs","encouragement|n.|กำลังใจ|people","end|n.|จุดจบ, ตอนท้าย|daily","ending|n.|ตอนจบ|daily","endless|adj.|ไม่มีที่สิ้นสุด|adj",
+                "enemy|n.|ศัตรู|people","energetic|adj.|กระฉับกระเฉง, มีพลัง|adj","energy|n.|พลังงาน|health","engage|v.|มีส่วนร่วม, หมั้น|verbs","engine|n.|เครื่องยนต์|travel",
+                "engineer|n.|วิศวกร|work","engineering|n.|วิศวกรรมศาสตร์|tech","enhance|v.|ปรับปรุง, เสริมสร้าง|verbs","enjoy|v.|สนุกสนาน, เพลิดเพลิน|verbs","enjoyable|adj.|น่าสนุก, เพลิดเพลิน|adj",
+                "enormous|adj.|ใหญ่โตมโหฬาร|adj","enough|adj.|เพียงพอ|adj","ensure|v.|ทำให้มั่นใจ, รับรอง|verbs","enter|v.|เข้าสู่|verbs","entertain|v.|ให้ความบันเทิง|verbs"
+            ],
+            F: [
+                "fabric|n.|ผ้า, สิ่งทอ|daily","face|n.|ใบหน้า|health","facility|n.|สิ่งอำนวยความสะดวก|travel","fact|n.|ข้อเท็จจริง|tech","factor|n.|ปัจจัย|work",
+                "factory|n.|โรงงาน|work","fade|v.|จางลง, เลือนหาย|verbs","fail|v.|ล้มเหลว, สอบตก|verbs","failure|n.|ความล้มเหลว|work","faint|v.|เป็นลม|health",
+                "fair|adj.|ยุติธรรม, งานแสดงสินค้า|adj","fairly|adv.|ค่อนข้าง, อย่างยุติธรรม|daily","faith|n.|ความศรัทธา, ความเชื่อมั่น|people","faithful|adj.|ซื่อสัตย์, จงรักภักดี|adj","fall|v.|ล้ม, ร่วงหล่น|verbs",
+                "false|adj.|เท็จ, ผิด|adj","fame|n.|ชื่อเสียง|people","familiar|adj.|คุ้นเคย|adj","family|n.|ครอบครัว|people","famous|adj.|มีชื่อเสียง|adj",
+                "fan|n.|พัดลม, แฟนคลับ|daily","fancy|adj.|หรูหรา, แฟนซี|adj","fantastic|adj.|ยอดเยี่ยม, มหัศจรรย์|adj","far|adj.|ไกล|travel","fare|n.|ค่าโดยสาร|travel",
+                "farm|n.|ฟาร์ม, ไร่นา|nature","farmer|n.|ชาวนา, เกษตรกร|people","fascinating|adj.|น่าหลงใหล, น่าทึ่ง|adj","fashion|n.|แฟชั่น|daily","fashionable|adj.|ทันสมัย|adj",
+                "fast|adj.|เร็ว|adj","fasten|v.|รัด, คาด(เข็มขัด)|travel","fat|adj.|อ้วน, ไขมัน|health","fatal|adj.|ถึงแก่ชีวิต|health","fate|n.|โชคชะตา|people",
+                "father|n.|พ่อ|people","fault|n.|ความผิดพลาด|people","favor|n.|ความช่วยเหลือ, ความโปรดปราน|people","favorite|adj.|ที่ชื่นชอบ|adj","fear|n.|ความกลัว|people",
+                "feather|n.|ขนนก|nature","feature|n.|คุณสมบัติเด่น, ลักษณะ|tech","federal|adj.|เกี่ยวกับรัฐบาลกลาง|work","fee|n.|ค่าธรรมเนียม|work","feed|v.|ให้อาหาร|verbs",
+                "feedback|n.|ข้อเสนอแนะ, ผลตอบรับ|work","feel|v.|รู้สึก|verbs","feeling|n.|ความรู้สึก|people","fellow|n.|เพื่อนร่วมงาน, สหาย|people","female|n.|เพศหญิง|people",
+                "fence|n.|รั้ว|daily","ferry|n.|เรือข้ามฟาก|travel","fertile|adj.|อุดมสมบูรณ์|nature","festival|n.|เทศกาล|travel","fetch|v.|ไปเอามา|verbs",
+                "fever|n.|ไข้|health","few|adj.|เล็กน้อย, สองสาม|daily","fiber|n.|เส้นใย, ใยอาหาร|food","fiction|n.|นิยาย, เรื่องแต่ง|tech","field|n.|ทุ่งนา, สนาม, สาขาวิชา|nature",
+                "fierce|adj.|ดุร้าย, รุนแรง|adj","fifteen|n.|สิบห้า|daily","fifty|n.|ห้าสิบ|daily","fight|v.|ต่อสู้, ทะเลาะ|verbs","figure|n.|ตัวเลข, รูปร่าง|work",
+                "file|n.|ไฟล์ข้อมูล, แฟ้ม|tech","fill|v.|เติมให้เต็ม|verbs","film|n.|ภาพยนตร์|daily","filter|n.|ตัวกรอง|tech","final|adj.|สุดท้าย|adj",
+                "finally|adv.|ในที่สุด|daily","finance|n.|การเงิน|work","financial|adj.|ทางการเงิน|work","find|v.|หา, พบ|verbs","finding|n.|ผลการค้นพบ|tech",
+                "fine|adj.|สบายดี, ดี, ค่าปรับ|adj","finger|n.|นิ้วมือ|health","finish|v.|ทำเสร็จ|verbs","fire|n.|ไฟ|nature","firefighter|n.|นักดับเพลิง|people",
+                "firm|n.|บริษัท|work","first|adj.|ลำดับที่หนึ่ง|daily","fish|n.|ปลา|food","fisherman|n.|ชาวประมง|people","fishing|n.|การตกปลา|nature",
+                "fit|adj.|พอดี, แข็งแรง|health","fitness|n.|ความแข็งแรงของร่างกาย|health","five|n.|ห้า|daily","fix|v.|ซ่อมแซม|verbs","flag|n.|ธง|travel",
+                "flame|n.|เปลวไฟ|nature","flash|n.|แสงวาบ, แฟลช|tech","flat|adj.|แบน, ราบ, ห้องชุด|daily","flavor|n.|รสชาติ|food","flee|v.|หลบหนี|verbs",
+                "flesh|n.|เนื้อหนัง|health","flexible|adj.|ยืดหยุ่นได้|adj","flight|n.|เที่ยวบิน|travel","float|v.|ลอย|verbs","flood|n.|น้ำท่วม|nature"
+            ],
+            G: [
+                "gain|v.|ได้รับ, เพิ่มขึ้น|verbs","gallery|n.|หอศิลป์|travel","game|n.|เกม, การแข่งขัน|daily","gang|n.|กลุ่ม, แก๊ง|people","gap|n.|ช่องว่าง|daily",
+                "garage|n.|โรงจอดรถ, อู่ซ่อมรถ|daily","garbage|n.|ขยะ|daily","garden|n.|สวน|daily","gardener|n.|คนสวน|people","garlic|n.|กระเทียม|food",
+                "gas|n.|แก๊ส, น้ำมันรถ|travel","gate|n.|ประตูรั้ว, ประตูขึ้นเครื่อง|travel","gather|v.|รวบรวม, มารวมตัวกัน|verbs","gaze|v.|จ้องมอง|verbs","gear|n.|เกียร์, อุปกรณ์|travel",
+                "gender|n.|เพศ|people","gene|n.|ยีน, พันธุกรรม|health","general|adj.|ทั่วไป|adj","generally|adv.|โดยทั่วไป|daily","generate|v.|สร้าง, ก่อให้เกิด|tech",
+                "generation|n.|รุ่นคน, ยุคสมัย|people","generous|adj.|ใจกว้าง, เอื้อเฟื้อ|adj","genius|n.|อัจฉริยะ|people","gentle|adj.|อ่อนโยน|adj","gentleman|n.|สุภาพบุรุษ|people",
+                "genuine|adj.|แท้, จริงใจ|adj","geography|n.|ภูมิศาสตร์|tech","germ|n.|เชื้อโรค|health","gesture|n.|ท่าทาง|people","get|v.|ได้รับ, เอา|verbs",
+                "ghost|n.|ผี|people","giant|adj.|ยักษ์, ใหญ่โต|adj","gift|n.|ของขวัญ, พรสวรรค์|daily","gifted|adj.|มีพรสวรรค์|adj","ginger|n.|ขิง|food",
+                "girl|n.|เด็กผู้หญิง|people","girlfriend|n.|แฟนสาว|people","give|v.|ให้|verbs","glad|adj.|ดีใจ, ยินดี|adj","glance|v.|เหลือบมอง|verbs",
+                "glass|n.|แก้วน้ำ, กระจก|daily","glasses|n.|แว่นตา|daily","global|adj.|ทั่วโลก, สากล|nature","globe|n.|ลูกโลก|nature","glorious|adj.|รุ่งโรจน์, สง่างาม|adj",
+                "glory|n.|เกียรติยศ, ความรุ่งโรจน์|people","glove|n.|ถุงมือ|daily","glow|v.|เรืองแสง, เปล่งประกาย|nature","glue|n.|กาว|daily","go|v.|ไป|verbs",
+                "goal|n.|เป้าหมาย, ประตู(กีฬา)|work","goat|n.|แพะ|nature","god|n.|พระเจ้า|people","gold|n.|ทองคำ|daily","golden|adj.|สีทอง|adj",
+                "golf|n.|กอล์ฟ|daily","good|adj.|ดี|adj","goodbye|n.|ลาก่อน|daily","goods|n.|สินค้า|work","gorgeous|adj.|สวยหรู, งดงามมาก|adj",
+                "gossip|n.|การนินทา|people","govern|v.|ปกครอง, บริหาร|work","government|n.|รัฐบาล|work","governor|n.|ผู้ว่าราชการ|people","grab|v.|คว้า, จับฉวย|verbs",
+                "grace|n.|ความสง่างาม|people","graceful|adj.|อ่อนช้อย, สง่างาม|adj","grade|n.|เกรด, ระดับชั้น|tech","gradual|adj.|ค่อยเป็นค่อยไป|adj","gradually|adv.|ทีละน้อย|daily",
+                "graduate|v.|สำเร็จการศึกษา|tech","grain|n.|เมล็ดพืช, ธัญพืช|food","grammar|n.|ไวยากรณ์|tech","grand|adj.|ยิ่งใหญ่, หรูหรา|adj","grandchild|n.|หลาน|people",
+                "grandfather|n.|ปู่, ตา|people","grandmother|n.|ย่า, ยาย|people","grandparent|n.|ปู่ย่าตายาย|people","grant|v.|มอบให้, อนุญาต|work","grape|n.|องุ่น|food",
+                "graph|n.|กราฟ, แผนภูมิ|work","grasp|v.|จับแน่น, เข้าใจถ่องแท้|verbs","grass|n.|หญ้า|nature","grateful|adj.|รู้สึกขอบคุณ, กตัญญู|adj","gratitude|n.|ความกตัญญู|people",
+                "grave|n.|หลุมศพ|people","gravity|n.|แรงโน้มถ่วง|nature","gray|adj.|สีเทา|adj","great|adj.|ยอดเยี่ยม, ยิ่งใหญ่|adj","greatly|adv.|อย่างมาก|daily",
+                "greedy|adj.|โลภ|adj","green|adj.|สีเขียว|adj","greet|v.|ทักทาย|verbs","greeting|n.|การทักทาย|people","grief|n.|ความโศกเศร้าเสียใจ|people",
+                "grill|v.|ย่าง|food","grin|v.|ยิ้มกว้าง|verbs","grind|v.|บด|food","grip|v.|จับยึดแน่น|verbs","grocery|n.|ร้านขายของชำ|food"
+            ],
+            H: [
+                "habit|n.|นิสัย, ความเคยชิน|daily","habitat|n.|ถิ่นที่อยู่ตามธรรมชาติ|nature","hair|n.|เส้นผม|health","haircut|n.|การตัดผม|daily","half|n.|ครึ่งหนึ่ง|daily",
+                "hall|n.|ห้องโถง|daily","hallway|n.|ทางเดินในอาคาร|daily","halt|v.|หยุดชะงัก|verbs","ham|n.|แฮม|food","hamburger|n.|แฮมเบอร์เกอร์|food",
+                "hammer|n.|ค้อน|daily","hand|n.|มือ|health","handbag|n.|กระเป๋าถือ|daily","handful|n.|หนึ่งกำมือ|daily","handicap|n.|ความพิการ, อุปสรรค|health",
+                "handle|v.|จัดการ, รับมือ|verbs","handsome|adj.|หล่อ|adj","handwriting|n.|ลายมือ|tech","handy|adj.|สะดวก, คล่องมือ|adj","hang|v.|แขวน|verbs",
+                "happen|v.|เกิดขึ้น|verbs","happiness|n.|ความสุข|people","happy|adj.|มีความสุข|adj","harbor|n.|ท่าเรือ|travel","hard|adj.|ยาก, แข็ง, หนัก|adj",
+                "hardly|adv.|แทบจะไม่|daily","hardware|n.|ฮาร์ดแวร์, เครื่องมือช่าง|tech","harm|n.|อันตราย, ความเสียหาย|health","harmful|adj.|ที่เป็นอันตราย|adj","harmony|n.|ความสามัคคี, ความกลมกลืน|people",
+                "harvest|n.|การเก็บเกี่ยว|nature","haste|n.|ความรีบร้อน|daily","hat|n.|หมวก|daily","hate|v.|เกลียด|verbs","hatred|n.|ความเกลียดชัง|people",
+                "have|v.|มี, กิน|verbs","hay|n.|หญ้าแห้ง|nature","hazard|n.|อันตราย, ความเสี่ยง|work","he|pron.|เขา (ผู้ชาย)|people","head|n.|ศีรษะ, หัวหน้า|health",
+                "headache|n.|อาการปวดศีรษะ|health","headline|n.|พาดหัวข่าว|tech","headphones|n.|หูฟัง|tech","headquarters|n.|สำนักงานใหญ่|work","heal|v.|รักษาให้หาย|health",
+                "health|n.|สุขภาพ|health","healthy|adj.|สุขภาพดี|health","heap|n.|กอง|daily","hear|v.|ได้ยิน|verbs","hearing|n.|การได้ยิน|health",
+                "heart|n.|หัวใจ|health","heat|n.|ความร้อน|nature","heater|n.|เครื่องทำความร้อน|daily","heaven|n.|สวรรค์|people","heavily|adv.|อย่างหนัก|daily",
+                "heavy|adj.|หนัก|adj","heel|n.|ส้นเท้า|health","height|n.|ความสูง|health","helicopter|n.|เฮลิคอปเตอร์|travel","hell|n.|นรก|people",
+                "hello|n.|สวัสดี|daily","helmet|n.|หมวกกันน็อก|travel","help|v.|ช่วยเหลือ|verbs","helpful|adj.|เป็นประโยชน์, ชอบช่วยเหลือ|adj","helpless|adj.|ที่ช่วยเหลือตัวเองไม่ได้|adj",
+                "hen|n.|แม่ไก่|nature","her|pron.|เธอ (ผู้หญิง)|people","herb|n.|สมุนไพร|food","herd|n.|ฝูงสัตว์|nature","here|adv.|ที่นี่|daily",
+                "heritage|n.|มรดกทางวัฒนธรรม|travel","hero|n.|วีรบุรุษ|people","hers|pron.|ของเธอ|people","herself|pron.|ตัวเธอเอง|people","hesitate|v.|ลังเล|verbs",
+                "hide|v.|ซ่อน|verbs","high|adj.|สูง|adj","highlight|n.|จุดเด่น|work","highly|adv.|อย่างมาก, อย่างสูง|daily","highway|n.|ทางหลวง|travel",
+                "hike|v.|เดินป่า|travel","hill|n.|เนินเขา|nature","him|pron.|เขา (กรรม)|people","himself|pron.|ตัวเขาเอง|people","hint|n.|คำใบ้|daily",
+                "hip|n.|สะโพก|health","hire|v.|จ้าง|work","his|pron.|ของเขา|people","historic|adj.|ที่มีความสำคัญทางประวัติศาสตร์|travel","historical|adj.|ทางประวัติศาสตร์|tech",
+                "history|n.|ประวัติศาสตร์|tech","hit|v.|ตี, ชน|verbs","hobby|n.|งานอดิเรก|daily","hold|v.|ถือ, กอด|verbs","hole|n.|รู, หลุม|daily"
+            ],
+            I: [
+                "ice|n.|น้ำแข็ง|food","ice cream|n.|ไอศกรีม|food","idea|n.|ความคิด, ไอเดีย|work","ideal|adj.|ในอุดมคติ, เหมาะสมที่สุด|adj","identical|adj.|เหมือนกันทุกประการ|adj",
+                "identification|n.|การระบุตัวตน, บัตรประชาชน|travel","identify|v.|ระบุตัวตน|verbs","identity|n.|เอกลักษณ์, ตัวตน|people","idiom|n.|สำนวนภาษา|tech","idle|adj.|ว่างงาน, ขี้เกียจ|adj",
+                "if|conj.|ถ้า|daily","ignore|v.|เพิกเฉย, ไม่สนใจ|verbs","ill|adj.|ป่วย|health","illegal|adj.|ผิดกฎหมาย|work","illness|n.|ความเจ็บป่วย|health",
+                "illustrate|v.|วาดภาพประกอบ, อธิบาย|tech","image|n.|รูปภาพ, ภาพลักษณ์|tech","imagination|n.|จินตนาการ|people","imagine|v.|จินตนาการ|verbs","imitate|v.|เลียนแบบ|verbs",
+                "immediate|adj.|ทันทีทันใด|adj","immediately|adv.|ทันที|daily","immense|adj.|ใหญ่โตมหาศาล|adj","immigrant|n.|ผู้อพยพ|people","immigration|n.|ด่านตรวจคนเข้าเมือง|travel",
+                "impact|n.|ผลกระทบ|work","impatient|adj.|ใจร้อน, ไม่อดทน|adj","implement|v.|นำไปปฏิบัติ|work","imply|v.|บอกเป็นนัย|verbs","import|v.|นำเข้า|work",
+                "importance|n.|ความสำคัญ|work","important|adj.|สำคัญ|adj","impose|v.|บังคับใช้, กำหนด|work","impossible|adj.|เป็นไปไม่ได้|adj","impress|v.|ทำให้ประทับใจ|verbs",
+                "impressed|adj.|รู้สึกประทับใจ|adj","impression|n.|ความประทับใจ|people","impressive|adj.|น่าประทับใจ|adj","improve|v.|ปรับปรุง, ดีขึ้น|verbs","improvement|n.|การปรับปรุงให้ดีขึ้น|work",
+                "in|prep.|ใน|daily","inability|n.|ความไม่สามารถ|work","inch|n.|นิ้ว (หน่วยวัด)|daily","incident|n.|เหตุการณ์|work","include|v.|รวมถึง|verbs",
+                "including|prep.|รวมทั้ง|daily","income|n.|รายได้|work","increase|v.|เพิ่มขึ้น|verbs","increasingly|adv.|มากขึ้นเรื่อยๆ|daily","incredible|adj.|เหลือเชื่อ, ยอดเยี่ยม|adj",
+                "indeed|adv.|อย่างแท้จริง|daily","independence|n.|อิสรภาพ|people","independent|adj.|เป็นอิสระ, พึ่งพาตนเอง|adj","index|n.|ดัชนี|tech","indicate|v.|บ่งชี้, แสดงให้เห็น|verbs",
+                "indication|n.|ข้อบ่งชี้|work","individual|n.|บุคคล|people","indoor|adj.|ในร่ม, ในอาคาร|daily","indoors|adv.|ภายในอาคาร|daily","industrial|adj.|เกี่ยวกับอุตสาหกรรม|work",
+                "industry|n.|อุตสาหกรรม|work","inevitable|adj.|หลีกเลี่ยงไม่ได้|adj","infant|n.|ทารก|people","infect|v.|ติดเชื้อ|health","infection|n.|การติดเชื้อ|health",
+                "inflation|n.|ภาวะเงินเฟ้อ|work","influence|n.|อิทธิพล|people","influential|adj.|มีอิทธิพล|adj","inform|v.|แจ้งให้ทราบ|verbs","informal|adj.|ไม่เป็นทางการ|adj",
+                "information|n.|ข้อมูล|tech","ingredient|n.|ส่วนผสม, วัตถุดิบ|food","inhabit|v.|อาศัยอยู่|nature","inhabitant|n.|ผู้อยู่อาศัย|people","initial|adj.|เริ่มต้น, เบื้องต้น|adj",
+                "initially|adv.|ในตอนแรก|daily","initiative|n.|ความคิดริเริ่ม|work","inject|v.|ฉีดยา|health","injection|n.|การฉีดยา|health","injure|v.|ทำให้บาดเจ็บ|health",
+                "injured|adj.|ได้รับบาดเจ็บ|health","injury|n.|อาการบาดเจ็บ|health","ink|n.|หมึก|tech","inn|n.|โรงแรมขนาดเล็ก|travel","inner|adj.|ภายใน|adj",
+                "innocent|adj.|บริสุทธิ์, ไร้เดียงสา|adj","innovation|n.|นวัตกรรม|tech","input|n.|ข้อมูลนำเข้า|tech","inquiry|n.|การสอบถาม, การสืบสวน|work","insect|n.|แมลง|nature",
+                "insert|v.|สอด, แทรก|verbs","inside|prep.|ข้างใน|daily","insight|n.|ความเข้าใจอย่างลึกซึ้ง|work","insist|v.|ยืนกราน|verbs","inspect|v.|ตรวจสอบ|work"
+            ],
+            J: [
+                "jacket|n.|เสื้อแจ็คเก็ต|daily","jail|n.|คุก, เรือนจำ|people","jam|n.|แยมผลไม้, รถติด|food","jar|n.|ขวดโหล|daily","jaw|n.|ขากรรไกร, กราม|health",
+                "jazz|n.|ดนตรีแจ๊ส|daily","jealous|adj.|อิจฉา, หึงหวง|adj","jeans|n.|กางเกงยีนส์|daily","jelly|n.|เยลลี่|food","jet|n.|เครื่องบินเจ็ต|travel",
+                "jewel|n.|อัญมณี|daily","jewelry|n.|เครื่องประดับ|daily","job|n.|งาน, อาชีพ|work","jog|v.|วิ่งเหยาะๆ|health","jogging|n.|การวิ่งออกกำลังกาย|health",
+                "join|v.|เข้าร่วม|verbs","joint|n.|ข้อต่อ, ร่วมกัน|health","joke|n.|เรื่องตลก, มุกตลก|daily","journal|n.|วารสาร, บันทึก|tech","journalism|n.|วารสารศาสตร์|tech",
+                "journalist|n.|นักข่าว|people","journey|n.|การเดินทาง|travel","joy|n.|ความเบิกบานใจ|people","joyful|adj.|ร่าเริงยินดี|adj","judge|n.|ผู้พิพากษา, ตัดสิน|people",
+                "judgment|n.|การตัดสิน, วิจารณญาณ|work","juice|n.|น้ำผลไม้|food","juicy|adj.|ฉ่ำน้ำ|food","jump|v.|กระโดด|verbs","junction|n.|ทางแยก|travel",
+                "jungle|n.|ป่าดงดิบ|nature","junior|adj.|อายุน้อยกว่า, ระดับรอง|work","junk|n.|ของไร้ค่า, ขยะ|daily","jury|n.|คณะลูกขุน|people","just|adv.|เพิ่งจะ, แค่, ยุติธรรม|daily",
+                "justice|n.|ความยุติธรรม|people","justify|v.|ให้เหตุผลสนับสนุน|verbs","juvenile|adj.|เกี่ยวกับเยาวชน|people","jigsaw|n.|จิ๊กซอว์|daily","janitor|n.|ภารโรง|people",
+                "jasmine|n.|ดอกมะลิ|nature","javelin|n.|พุ่งแหลน|daily","jealousy|n.|ความอิจฉาริษยา|people","jeep|n.|รถจี๊ป|travel","jellyfish|n.|แมงกะพรุน|nature",
+                "jersey|n.|เสื้อกีฬา|daily","jest|n.|เรื่องล้อเล่น|people","jetty|n.|ท่าเทียบเรือ|travel","jingle|n.|เสียงกรุ๊งกริ๊ง|daily","jobless|adj.|ว่างงาน|work",
+                "jockey|n.|นักขี่ม้าแข่ง|people","jocular|adj.|ตลกขบขัน|adj","joiner|n.|ช่างไม้|people","jolly|adj.|ร่าเริงสนุกสนาน|adj","jolt|v.|กระตุก, สะดุ้ง|verbs",
+                "jot|v.|จดบันทึกสั้นๆ|verbs","jovial|adj.|ร่าเริงแจ่มใส|adj","joystick|n.|คันบังคับเกม|tech","jubilant|adj.|ยินดีปรีดา|adj","jubilee|n.|งานฉลองครบรอบ|people",
+                "judicial|adj.|เกี่ยวกับศาล|work","judicious|adj.|สุขุมรอบคอบ|adj","jug|n.|เหยือกน้ำ|daily","juggle|v.|เล่นกลโยนของ, จัดการหลายอย่างพร้อมกัน|verbs","jumbo|adj.|ขนาดใหญ่พิเศษ|adj",
+                "jumper|n.|เสื้อกันหนาวสวมหัว|daily","jumpy|adj.|กระวนกระวาย, ตกใจง่าย|adj","juncture|n.|ช่วงเวลาสำคัญ|work","junk food|n.|อาหารขยะ|food","juror|n.|ลูกขุน|people",
+                "justifiable|adj.|ที่มีเหตุผลสมควร|adj","justification|n.|เหตุผลอันสมควร|work","justly|adv.|อย่างยุติธรรม|daily","jut|v.|ยื่นออกมา|verbs","jute|n.|ปอกระเจา|nature",
+                "juxtapose|v.|วางเคียงกันเพื่อเปรียบเทียบ|tech","jackpot|n.|รางวัลใหญ่|daily","jade|n.|หยก|daily","jagged|adj.|ขรุขระ, หยัก|adj","jaguar|n.|เสือจากัวร์|nature",
+                "jalapeno|n.|พริกฮาลาปิโญ|food","jammed|adj.|ติดขัด, แออัด|adj","jargon|n.|ศัพท์เฉพาะทาง|tech","jaunt|n.|การไปเที่ยวระยะสั้น|travel","jaunty|adj.|ร่าเริงมีชีวิตชีวา|adj",
+                "jeer|v.|เยาะเย้ย, โห่ฮา|verbs","jeopardize|v.|เป็นอันตรายต่อ|verbs","jeopardy|n.|อันตราย, ความเสี่ยง|work","jerk|v.|กระตุกอย่างแรง|verbs","jester|n.|ตัวตลกในราชสำนัก|people",
+                "jeweler|n.|ช่างทำเพชรพลอย|people","jiffy|n.|ชั่วพริบตา|daily","jittery|adj.|ประหม่า, ตื่นเต้น|adj","jockey|v.|ช่วงชิงตำแหน่ง|verbs","jocund|adj.|รื่นเริง|adj"
+            ],
+            K: [
+                "kangaroo|n.|จิงโจ้|nature","keen|adj.|กระตือรือร้น, คม|adj","keep|v.|เก็บรักษา, ทำต่อไป|verbs","keeper|n.|ผู้ดูแล|people","ketchup|n.|ซอสมะเขือเทศ|food",
+                "kettle|n.|กาต้มน้ำ|daily","key|n.|กุญแจ, สำคัญ|daily","keyboard|n.|แป้นพิมพ์|tech","kick|v.|เตะ|verbs","kid|n.|เด็ก|people",
+                "kidnap|v.|ลักพาตัว|people","kidney|n.|ไต|health","kill|v.|ฆ่า|verbs","killer|n.|ฆาตกร|people","kilogram|n.|กิโลกรัม|daily",
+                "kilometer|n.|กิโลเมตร|travel","kind|adj.|ใจดี, ชนิด|adj","kindergarten|n.|โรงเรียนอนุบาล|tech","kindly|adv.|อย่างกรุณา|daily","kindness|n.|ความใจดี|people",
+                "king|n.|พระราชา|people","kingdom|n.|อาณาจักร|travel","kiss|v.|จูบ|verbs","kit|n.|ชุดอุปกรณ์|daily","kitchen|n.|ห้องครัว|daily",
+                "kite|n.|ว่าว|daily","kitten|n.|ลูกแมว|nature","knee|n.|หัวเข่า|health","kneel|v.|คุกเข่า|verbs","knife|n.|มีด|daily",
+                "knight|n.|อัศวิน|people","knit|v.|ถักนิตติ้ง|verbs","knock|v.|เคาะ|verbs","knot|n.|ปมเชือก|daily","know|v.|รู้, รู้จัก|verbs",
+                "knowing|adj.|ที่รู้เท่าทัน|adj","knowingly|adv.|โดยเจตนา|daily","knowledge|n.|ความรู้|tech","knowledgeable|adj.|มีความรู้รอบตัว|adj","known|adj.|เป็นที่รู้จัก|adj",
+                "koala|n.|หมีโคอาลา|nature","kale|n.|ผักคะน้าใบหยิก|food","kayak|n.|เรือคายัค|travel","kebab|n.|เคบับ|food","keg|n.|ถังเบียร์ขนาดเล็ก|food",
+                "kelp|n.|สาหร่ายทะเลขนาดใหญ่|nature","kennel|n.|บ้านสุนัข|daily","kernel|n.|เมล็ดใน|food","kerosene|n.|น้ำมันก๊าด|nature","khaki|adj.|สีกากี|adj",
+                "kickoff|n.|การเริ่มต้น|work","kiddie|n.|เด็กเล็ก|people","kidnapper|n.|ผู้ลักพาตัว|people","kiln|n.|เตาเผา|work","kilt|n.|กระโปรงสกอต|daily",
+                "kin|n.|ญาติพี่น้อง|people","kindhearted|adj.|ใจดีมีเมตตา|adj","kindle|v.|จุดไฟ, กระตุ้น|verbs","kinetic|adj.|เกี่ยวกับการเคลื่อนไหว|tech","kingfisher|n.|นกกระเต็น|nature",
+                "kink|n.|ปม, รอยหงิกงอ|daily","kinship|n.|ความเป็นญาติ|people","kiosk|n.|ซุ้มขายของ|travel","kipper|n.|ปลาแฮร์ริงรมควัน|food","kitchenware|n.|เครื่องครัว|daily",
+                "knack|n.|ความชำนาญพิเศษ|work","knapsack|n.|เป้สะพายหลัง|travel","knead|v.|นวดแป้ง|food","kneecap|n.|กระดูกสะบ้าหัวเข่า|health","knickknack|n.|ของกระจุกกระจิก|daily",
+                "knife-edge|n.|สถานการณ์หน้าสิ่วหน้าขวาน|work","knitwear|n.|เสื้อผ้าถัก|daily","knob|n.|ลูกบิดประตู|daily","knockout|n.|การน็อกเอาต์|daily","knoll|n.|เนินเขาเล็กๆ|nature",
+                "knotty|adj.|ซับซ้อน, มีปมมาก|adj","know-how|n.|ความรู้ความชำนาญ|work","knuckle|n.|ข้อนิ้วมือ|health","kosher|adj.|อาหารตามหลักศาสนายิว|food","kowtow|v.|คำนับอย่างนอบน้อม|verbs",
+                "krill|n.|เคย (สัตว์ทะเลขนาดเล็ก)|nature","kudos|n.|คำชมเชย, เกียรติยศ|work","kumquat|n.|ส้มจี๊ด|food","kung fu|n.|กังฟู|daily","karma|n.|กรรม, ผลของการกระทำ|people",
+                "karate|n.|คาราเต้|daily","keepsake|n.|ของที่ระลึก|daily","keyhole|n.|รูกุญแจ|daily","keynote|n.|ใจความสำคัญ|work","keyword|n.|คำสำคัญ|tech",
+                "kickback|n.|เงินสินบน, การพักผ่อน|work","kilobyte|n.|กิโลไบต์|tech","kilowatt|n.|กิโลวัตต์|tech","kingpin|n.|บุคคลสำคัญ|people","kitsch|n.|ศิลปะแบบฉูดฉาด|daily"
+            ],
+            L: [
+                "label|n.|ป้ายฉลาก|daily","labor|n.|แรงงาน|work","laboratory|n.|ห้องปฏิบัติการ|tech","lack|n.|การขาดแคลน|work","ladder|n.|บันไดลิง|daily",
+                "lady|n.|สุภาพสตรี|people","lake|n.|ทะเลสาบ|nature","lamb|n.|ลูกแกะ, เนื้อแกะ|food","lamp|n.|โคมไฟ|daily","land|n.|แผ่นดิน, ที่ดิน|nature",
+                "landing|n.|การลงจอด|travel","landlord|n.|เจ้าของบ้านเช่า|people","landmark|n.|สถานที่สำคัญ|travel","landscape|n.|ภูมิประเทศ, ทิวทัศน์|nature","lane|n.|เลนถนน, ตรอกซอย|travel",
+                "language|n.|ภาษา|tech","lap|n.|ตัก, รอบสนาม|health","laptop|n.|คอมพิวเตอร์พกพา|tech","large|adj.|ใหญ่|adj","largely|adv.|ส่วนใหญ่|daily",
+                "last|adj.|สุดท้าย, ที่แล้ว|nature","late|adj.|สาย, ช้า|adj","lately|adv.|เมื่อเร็วๆ นี้|daily","later|adv.|ภายหลัง|nature","latest|adj.|ล่าสุด|adj",
+                "laugh|v.|หัวเราะ|verbs","laughter|n.|เสียงหัวเราะ|people","launch|v.|เปิดตัว, ปล่อยตัว|work","laundry|n.|ผ้าที่ซัก|daily","law|n.|กฎหมาย|work",
+                "lawn|n.|สนามหญ้า|daily","lawyer|n.|ทนายความ|people","lay|v.|วาง, วางไข่|verbs","layer|n.|ชั้น|daily","lazy|adj.|ขี้เกียจ|adj",
+                "lead|v.|นำทาง, นำหน้า|verbs","leader|n.|ผู้นำ|people","leadership|n.|ภาวะผู้นำ|work","leading|adj.|ชั้นนำ|adj","leaf|n.|ใบไม้|nature",
+                "league|n.|ลีกกีฬา, สมาพันธ์|daily","leak|v.|รั่ว|verbs","lean|v.|พิง, เอน, ผอมเพรียว|verbs","leap|v.|กระโดดไกล|verbs","learn|v.|เรียนรู้|verbs",
+                "learner|n.|ผู้เรียน|tech","learning|n.|การเรียนรู้|tech","least|adj.|น้อยที่สุด|adj","leather|n.|หนังสัตว์|daily","leave|v.|ออกจาก, ทิ้งไว้|verbs",
+                "lecture|n.|การบรรยาย|tech","left|adj.|ซ้าย|travel","leg|n.|ขา|health","legal|adj.|ถูกกฎหมาย|work","legend|n.|ตำนาน|people",
+                "leisure|n.|เวลาว่าง|daily","lemon|n.|เลมอน, มะนาวเหลือง|food","lemonade|n.|น้ำมะนาว|food","lend|v.|ให้ยืม|verbs","length|n.|ความยาว|daily",
+                "less|adj.|น้อยกว่า|adj","lesson|n.|บทเรียน|tech","let|v.|ปล่อยให้, อนุญาต|verbs","letter|n.|จดหมาย, ตัวอักษร|daily","lettuce|n.|ผักกาดหอม|food",
+                "level|n.|ระดับ|work","liberal|adj.|เสรีนิยม, ใจกว้าง|adj","liberty|n.|เสรีภาพ|people","library|n.|ห้องสมุด|tech","license|n.|ใบอนุญาต|travel",
+                "lid|n.|ฝาปิด|daily","lie|v.|โกหก, นอนลง|verbs","life|n.|ชีวิต|people","lifestyle|n.|รูปแบบการใช้ชีวิต|daily","lifetime|n.|ตลอดชีวิต|people",
+                "lift|v.|ยกขึ้น, ลิฟต์|verbs","light|n.|แสงสว่าง, เบา|daily","lighting|n.|การจัดแสง|daily","lightly|adv.|เบาๆ|daily","lightning|n.|ฟ้าแลบ, ฟ้าผ่า|nature",
+                "like|v.|ชอบ, เหมือน|verbs","likely|adj.|เป็นไปได้, น่าจะ|adj","likewise|adv.|เช่นเดียวกัน|daily","limb|n.|แขนขา, กิ่งไม้ใหญ่|health","lime|n.|มะนาวเขียว|food",
+                "limit|n.|ขีดจำกัด|work","limitation|n.|ข้อจำกัด|work","limited|adj.|จำกัด|adj","line|n.|เส้น, แถว, สายโทรศัพท์|daily","link|n.|ลิงก์เชื่อมโยง, ความเชื่อมโยง|tech",
+                "lion|n.|สิงโต|nature","lip|n.|ริมฝีปาก|health","liquid|n.|ของเหลว|nature","list|n.|รายการ|daily","listen|v.|ฟัง|verbs",
+                "listener|n.|ผู้ฟัง|people","literacy|n.|การรู้หนังสือ|tech","literary|adj.|เกี่ยวกับวรรณคดี|tech","literature|n.|วรรณคดี|tech","little|adj.|เล็กน้อย, ตัวเล็ก|adj"
+            ],
+            M: [
+                "machine|n.|เครื่องจักร|tech","machinery|n.|เครื่องจักรกล|work","mad|adj.|โกรธ, บ้า|adj","magazine|n.|นิตยสาร|daily","magic|n.|เวทมนตร์, มายากล|daily",
+                "magical|adj.|มหัศจรรย์|adj","magnet|n.|แม่เหล็ก|tech","magnificent|adj.|งดงามอลังการ|adj","mail|n.|ไปรษณีย์, จดหมาย|daily","main|adj.|หลัก, สำคัญ|adj",
+                "mainly|adv.|ส่วนใหญ่|daily","maintain|v.|บำรุงรักษา, คงไว้|verbs","maintenance|n.|การบำรุงรักษา|work","major|adj.|สำคัญ, วิชาเอก|adj","majority|n.|คนส่วนใหญ่|people",
+                "make|v.|ทำ, สร้าง|verbs","maker|n.|ผู้ผลิต|work","makeup|n.|เครื่องสำอาง|daily","male|n.|เพศชาย|people","mall|n.|ห้างสรรพสินค้า|travel",
+                "man|n.|ผู้ชาย|people","manage|v.|จัดการ, บริหาร|verbs","management|n.|การจัดการ, ฝ่ายบริหาร|work","manager|n.|ผู้จัดการ|work","mango|n.|มะม่วง|food",
+                "mankind|n.|มนุษยชาติ|people","manner|n.|มารยาท, วิธีการ|people","manual|n.|คู่มือ, ทำด้วยมือ|tech","manufacture|v.|ผลิต (ในโรงงาน)|work","manufacturer|n.|ผู้ผลิต|work",
+                "many|adj.|มากมาย|daily","map|n.|แผนที่|travel","marathon|n.|การวิ่งมาราธอน|health","marble|n.|หินอ่อน, ลูกแก้ว|daily","march|v.|เดินขบวน, เดือนมีนาคม|nature",
+                "margin|n.|ขอบ, ส่วนต่างกำไร|work","marine|adj.|เกี่ยวกับทะเล|nature","mark|n.|เครื่องหมาย, คะแนน|tech","market|n.|ตลาด|work","marketing|n.|การตลาด|work",
+                "marriage|n.|การแต่งงาน|people","married|adj.|แต่งงานแล้ว|people","marry|v.|แต่งงาน|verbs","marvelous|adj.|วิเศษ, น่าทึ่ง|adj","mask|n.|หน้ากาก|health",
+                "mass|n.|มวล, จำนวนมาก|nature","massive|adj.|ใหญ่โตมาก|adj","master|n.|ผู้เชี่ยวชาญ, เจ้านาย|work","match|n.|ไม้ขีดไฟ, การแข่งขัน|daily","mate|n.|เพื่อน, คู่|people",
+                "material|n.|วัสดุ, เนื้อหา|work","mathematics|n.|คณิตศาสตร์|tech","matter|n.|เรื่อง, สสาร, มีความสำคัญ|daily","mature|adj.|โตเป็นผู้ใหญ่|adj","maximum|n.|ค่าสูงสุด|work",
+                "may|v.|อาจจะ, เดือนพฤษภาคม|verbs","maybe|adv.|บางที, อาจจะ|daily","mayor|n.|นายกเทศมนตรี|people","me|pron.|ฉัน (กรรม)|people","meadow|n.|ทุ่งหญ้า|nature",
+                "meal|n.|มื้ออาหาร|food","mean|v.|หมายความว่า, ใจร้าย|verbs","meaning|n.|ความหมาย|tech","meaningful|adj.|ที่มีความหมาย|adj","means|n.|วิธีการ, หนทาง|work",
+                "meanwhile|adv.|ในระหว่างนั้น|daily","measure|v.|วัดขนาด|verbs","measurement|n.|การวัด|tech","meat|n.|เนื้อสัตว์|food","mechanic|n.|ช่างซ่อมเครื่องยนต์|people",
+                "mechanical|adj.|เกี่ยวกับเครื่องกล|tech","mechanism|n.|กลไก|tech","medal|n.|เหรียญรางวัล|daily","media|n.|สื่อ|tech","medical|adj.|ทางการแพทย์|health",
+                "medication|n.|ยารักษาโรค|health","medicine|n.|ยา, แพทยศาสตร์|health","medium|adj.|ขนาดกลาง, สื่อกลาง|adj","meet|v.|พบปะ|verbs","meeting|n.|การประชุม|work",
+                "melody|n.|ทำนองเพลง|daily","melon|n.|เมลอน, แตง|food","melt|v.|ละลาย|nature","member|n.|สมาชิก|people","membership|n.|การเป็นสมาชิก|work",
+                "memorable|adj.|ที่น่าจดจำ|adj","memorial|n.|อนุสรณ์สถาน|travel","memorize|v.|ท่องจำ|verbs","memory|n.|ความทรงจำ, หน่วยความจำ|tech","mend|v.|ซ่อมแซม, ปะชุน|verbs",
+                "mental|adj.|เกี่ยวกับจิตใจ|health","mentally|adv.|ทางจิตใจ|health","mention|v.|กล่าวถึง|verbs","menu|n.|รายการอาหาร|food","merchant|n.|พ่อค้า|people"
+            ],
+            N: [
+                "nail|n.|เล็บ, ตะปู|health","naked|adj.|เปลือย|adj","name|n.|ชื่อ|people","namely|adv.|กล่าวคือ|daily","nap|n.|การงีบหลับ|health",
+                "napkin|n.|ผ้าเช็ดปาก, กระดาษเช็ดปาก|food","narrow|adj.|แคบ|adj","nation|n.|ประเทศ, ชาติ|travel","national|adj.|ระดับชาติ|travel","native|adj.|พื้นเมือง, โดยกำเนิด|people",
+                "natural|adj.|ธรรมชาติ|nature","naturally|adv.|อย่างเป็นธรรมชาติ|daily","nature|n.|ธรรมชาติ|nature","navy|n.|กองทัพเรือ|people","near|adj.|ใกล้|travel",
+                "nearby|adv.|ใกล้เคียง|travel","nearly|adv.|เกือบจะ|daily","neat|adj.|เรียบร้อย, เป็นระเบียบ|adj","necessarily|adv.|อย่างจำเป็น|daily","necessary|adj.|จำเป็น|adj",
+                "neck|n.|คอ|health","necklace|n.|สร้อยคอ|daily","need|v.|ต้องการ, จำเป็น|verbs","needle|n.|เข็ม|daily","negative|adj.|เชิงลบ|adj",
+                "neglect|v.|ละเลย|verbs","negotiate|v.|เจรจาต่อรอง|work","negotiation|n.|การเจรจาต่อรอง|work","neighbor|n.|เพื่อนบ้าน|people","neighborhood|n.|ย่าน, ละแวกบ้าน|travel",
+                "neither|pron.|ไม่ทั้งสองอย่าง|daily","nephew|n.|หลานชาย|people","nerve|n.|เส้นประสาท, ความกล้า|health","nervous|adj.|ประหม่า, กังวล|adj","nest|n.|รังนก|nature",
+                "net|n.|ตาข่าย, สุทธิ|work","network|n.|เครือข่าย|tech","neutral|adj.|เป็นกลาง|adj","never|adv.|ไม่เคย|daily","nevertheless|adv.|อย่างไรก็ตาม|daily",
+                "new|adj.|ใหม่|adj","newly|adv.|เมื่อเร็วๆ นี้|daily","news|n.|ข่าวสาร|tech","newspaper|n.|หนังสือพิมพ์|daily","next|adj.|ถัดไป|daily",
+                "nice|adj.|ดี, น่ารัก|adj","nicely|adv.|อย่างดี|daily","niece|n.|หลานสาว|people","night|n.|กลางคืน|nature","nightmare|n.|ฝันร้าย|health",
+                "nine|n.|เก้า|daily","no|adv.|ไม่|daily","noble|adj.|สูงส่ง, มีเกียรติ|adj","nobody|pron.|ไม่มีใคร|people","nod|v.|พยักหน้า|verbs",
+                "noise|n.|เสียงรบกวน|daily","noisy|adj.|เสียงดังหนวกหู|adj","none|pron.|ไม่มีเลย|daily","nonsense|n.|เรื่องไร้สาระ|daily","noodle|n.|ก๋วยเตี๋ยว, บะหมี่|food",
+                "noon|n.|เที่ยงวัน|nature","nor|conj.|และไม่|daily","normal|adj.|ปกติ|adj","normally|adv.|โดยปกติ|daily","north|n.|ทิศเหนือ|nature",
+                "northern|adj.|ทางเหนือ|nature","nose|n.|จมูก|health","not|adv.|ไม่|daily","note|n.|บันทึกย่อ, ธนบัตร|tech","notebook|n.|สมุดโน้ต|tech",
+                "nothing|pron.|ไม่มีอะไร|daily","notice|v.|สังเกตเห็น, ประกาศ|verbs","noticeable|adj.|สังเกตเห็นได้ชัด|adj","notion|n.|ความคิด, แนวคิด|work","novel|n.|นวนิยาย|tech",
+                "now|adv.|ตอนนี้|nature","nowadays|adv.|ในปัจจุบันนี้|daily","nowhere|adv.|ไม่มีที่ไหน|travel","nuclear|adj.|เกี่ยวกับนิวเคลียร์|tech","number|n.|ตัวเลข, จำนวน|tech",
+                "numerous|adj.|มากมาย|adj","nurse|n.|พยาบาล|health","nursery|n.|สถานรับเลี้ยงเด็ก|people","nut|n.|ถั่วเปลือกแข็ง|food","nutrition|n.|โภชนาการ|health",
+                "nylon|n.|ไนลอน|daily","naughty|adj.|ซุกซน, ดื้อ|adj","nausea|n.|อาการคลื่นไส้|health","navigate|v.|นำทาง|travel","navigation|n.|การนำทาง|travel",
+                "neatness|n.|ความเป็นระเบียบ|daily","necessity|n.|สิ่งจำเป็น|daily","nectar|n.|น้ำหวานดอกไม้|nature","needy|adj.|ยากไร้, ขัดสน|people","negligent|adj.|ประมาทเลินเล่อ|adj"
+            ],
+            O: [
+                "oak|n.|ต้นโอ๊ก|nature","oar|n.|ไม้พาย|travel","oath|n.|คำสาบาน|people","obedience|n.|การเชื่อฟัง|people","obedient|adj.|เชื่อฟัง|adj",
+                "obey|v.|เชื่อฟัง|verbs","object|n.|วัตถุ, สิ่งของ, คัดค้าน|daily","objection|n.|การคัดค้าน|work","objective|n.|วัตถุประสงค์|work","obligation|n.|ข้อผูกมัด, หน้าที่|work",
+                "oblige|v.|บังคับ, ทำให้เป็นบุญคุณ|verbs","observation|n.|การสังเกต|tech","observe|v.|สังเกตการณ์|verbs","observer|n.|ผู้สังเกตการณ์|people","obstacle|n.|อุปสรรค|work",
+                "obtain|v.|ได้รับ, หามาได้|verbs","obvious|adj.|ชัดเจน, เห็นได้ชัด|adj","obviously|adv.|อย่างเห็นได้ชัด|daily","occasion|n.|โอกาส, วาระ|daily","occasional|adj.|เป็นครั้งคราว|adj",
+                "occasionally|adv.|บางครั้งบางคราว|daily","occupation|n.|อาชีพ|work","occupy|v.|ครอบครอง, อาศัยอยู่|verbs","occur|v.|เกิดขึ้น|verbs","occurrence|n.|เหตุการณ์ที่เกิดขึ้น|work",
+                "ocean|n.|มหาสมุทร|nature","o'clock|adv.|นาฬิกา (บอกเวลา)|nature","odd|adj.|แปลก, เลขคี่|adj","odor|n.|กลิ่น|nature","of|prep.|ของ|daily",
+                "off|adv.|ปิด, ออกจาก|daily","offend|v.|ทำให้ขุ่นเคือง|verbs","offense|n.|การกระทำผิด, การล่วงเกิน|work","offensive|adj.|หยาบคาย, ก้าวร้าว|adj","offer|v.|เสนอให้|verbs",
+                "office|n.|สำนักงาน, ออฟฟิศ|work","officer|n.|เจ้าหน้าที่|people","official|adj.|อย่างเป็นทางการ|work","officially|adv.|อย่างเป็นทางการ|work","often|adv.|บ่อยๆ|daily",
+                "oil|n.|น้ำมัน|food","ointment|n.|ขี้ผึ้งทาแผล|health","okay|adj.|ตกลง, โอเค|daily","old|adj.|เก่า, แก่|adj","olive|n.|มะกอก|food",
+                "omelet|n.|ไข่เจียว|food","omit|v.|ละเว้น, ตัดออก|verbs","on|prep.|บน, เปิด|daily","once|adv.|ครั้งหนึ่ง, เมื่อ|nature","one|n.|หนึ่ง|daily",
+                "onion|n.|หัวหอม|food","online|adj.|ออนไลน์|tech","only|adv.|เท่านั้น, เพียงแค่|daily","onto|prep.|ขึ้นไปบน|daily","open|v.|เปิด|verbs",
+                "opening|n.|การเปิด, ช่องเปิด|work","openly|adv.|อย่างเปิดเผย|daily","opera|n.|อุปรากร, โอเปร่า|daily","operate|v.|ปฏิบัติงาน, ผ่าตัด|verbs","operation|n.|การปฏิบัติการ, การผ่าตัด|health",
+                "operator|n.|ผู้ควบคุมเครื่อง, พนักงานรับสาย|work","opinion|n.|ความคิดเห็น|people","opponent|n.|คู่แข่ง, ฝ่ายตรงข้าม|people","opportunity|n.|โอกาส|work","oppose|v.|คัดค้าน, ต่อต้าน|verbs",
+                "opposite|adj.|ตรงกันข้าม|adj","opposition|n.|การต่อต้าน, ฝ่ายค้าน|work","optimistic|adj.|มองโลกในแง่ดี|adj","option|n.|ทางเลือก|work","optional|adj.|เป็นทางเลือก (ไม่บังคับ)|adj",
+                "or|conj.|หรือ|daily","oral|adj.|ทางปาก, การพูด|health","orange|n.|ส้ม|food","orbit|n.|วงโคจร|nature","orchard|n.|สวนผลไม้|nature",
+                "orchestra|n.|วงออร์เคสตรา|daily","order|n.|คำสั่ง, รายการสั่งซื้อ|work","ordinary|adj.|ธรรมดา, ทั่วไป|adj","organ|n.|อวัยวะ, ออร์แกน|health","organic|adj.|อินทรีย์, ออร์แกนิก|food",
+                "organization|n.|องค์กร|work","organize|v.|จัดระเบียบ, จัดงาน|verbs","organized|adj.|มีระเบียบ|adj","origin|n.|ต้นกำเนิด|nature","original|adj.|ดั้งเดิม, ต้นฉบับ|adj",
+                "originally|adv.|แต่เดิม|daily","ornament|n.|เครื่องประดับตกแต่ง|daily","orphan|n.|เด็กกำพร้า|people","other|adj.|อื่นๆ|daily","otherwise|adv.|มิฉะนั้น|daily",
+                "ought to|v.|ควรจะ|verbs","ounce|n.|ออนซ์ (หน่วยน้ำหนัก)|food","our|pron.|ของเรา|people","ours|pron.|ของเรา|people","ourselves|pron.|ตัวเราเอง|people",
+                "out|adv.|ข้างนอก|daily","outcome|n.|ผลลัพธ์|work","outdoor|adj.|กลางแจ้ง|daily","outdoors|adv.|กลางแจ้ง|daily","outer|adj.|ภายนอก|adj"
+            ],
+            P: [
+                "pace|n.|ก้าวเดิน, จังหวะความเร็ว|travel","pack|v.|จัดกระเป๋า, ห่อ|verbs","package|n.|พัสดุ, หีบห่อ|daily","packet|n.|ซอง, ห่อเล็ก|daily","pad|n.|แผ่นรอง, สมุดฉีก|daily",
+                "page|n.|หน้ากระดาษ|tech","pain|n.|ความเจ็บปวด|health","painful|adj.|เจ็บปวด|health","painkiller|n.|ยาแก้ปวด|health","paint|v.|ทาสี, วาดภาพสี|verbs",
+                "painter|n.|จิตรกร, ช่างทาสี|people","painting|n.|ภาพวาด|daily","pair|n.|คู่|daily","palace|n.|พระราชวัง|travel","pale|adj.|ซีด|health",
+                "palm|n.|ฝ่ามือ, ต้นปาล์ม|health","pan|n.|กระทะ|food","pancake|n.|แพนเค้ก|food","panel|n.|แผงควบคุม, คณะกรรมการ|work","panic|n.|ความตื่นตระหนก|people",
+                "pants|n.|กางเกงขายาว|daily","paper|n.|กระดาษ|daily","parade|n.|ขบวนพาเหรด|travel","paragraph|n.|ย่อหน้า|tech","parallel|adj.|ขนานกัน|tech",
+                "parcel|n.|พัสดุไปรษณีย์|daily","pardon|n.|การให้อภัย, ขอโทษ|daily","parent|n.|พ่อแม่, ผู้ปกครอง|people","park|n.|สวนสาธารณะ, จอดรถ|travel","parking|n.|ที่จอดรถ|travel",
+                "parliament|n.|รัฐสภา|work","part|n.|ส่วน, บทบาท|daily","participate|v.|เข้าร่วม|verbs","participation|n.|การมีส่วนร่วม|work","particular|adj.|โดยเฉพาะเจาะจง|adj",
+                "particularly|adv.|โดยเฉพาะอย่างยิ่ง|daily","partly|adv.|บางส่วน|daily","partner|n.|หุ้นส่วน, คู่ชีวิต|work","partnership|n.|ความเป็นหุ้นส่วน|work","party|n.|งานเลี้ยงสังสรรค์, พรรคการเมือง|daily",
+                "pass|v.|ผ่าน, ส่งให้, สอบผ่าน|verbs","passage|n.|ทางเดิน, บทความสั้น|travel","passenger|n.|ผู้โดยสาร|travel","passion|n.|ความหลงใหล, ความมุ่งมั่น|people","passive|adj.|เฉื่อยชา, ฝ่ายรับ|adj",
+                "passport|n.|หนังสือเดินทาง|travel","password|n.|รหัสผ่าน|tech","past|n.|อดีต|nature","pasta|n.|พาสต้า|food","paste|n.|แป้งเปียก, วาง(ข้อมูล)|tech",
+                "pat|v.|ตบเบาๆ|verbs","patch|n.|แผ่นปะ, แปลงเล็กๆ|daily","path|n.|ทางเดินเล็กๆ|travel","patience|n.|ความอดทน|people","patient|n.|ผู้ป่วย, คนไข้, อดทน|health",
+                "pattern|n.|ลวดลาย, รูปแบบ|daily","pause|v.|หยุดชั่วคราว|verbs","pay|v.|จ่ายเงิน|verbs","payment|n.|การชำระเงิน|work","peace|n.|ความสงบสุข, สันติภาพ|people",
+                "peaceful|adj.|สงบสุข|adj","peach|n.|ลูกพีช|food","peak|n.|จุดสูงสุด, ยอดเขา|nature","peanut|n.|ถั่วลิสง|food","pear|n.|ลูกแพร์|food",
+                "pearl|n.|ไข่มุก|daily","peasant|n.|ชาวนา|people","peculiar|adj.|แปลกประหลาด|adj","pedestrian|n.|คนเดินเท้า|travel","peel|v.|ปอกเปลือก|food",
+                "peer|n.|เพื่อนรุ่นเดียวกัน, มองเพ่ง|people","pen|n.|ปากกา|daily","penalty|n.|บทลงโทษ, จุดโทษ|work","pencil|n.|ดินสอ|daily","penetrate|v.|เจาะทะลุ|verbs",
+                "penguin|n.|นกเพนกวิน|nature","penny|n.|เหรียญเพนนี|work","pension|n.|เงินบำนาญ|work","people|n.|ผู้คน|people","pepper|n.|พริกไทย, พริกหยวก|food",
+                "per|prep.|ต่อ|daily","perceive|v.|รับรู้, เข้าใจ|verbs","percent|n.|เปอร์เซ็นต์|work","percentage|n.|อัตราร้อยละ|work","perception|n.|การรับรู้|people",
+                "perfect|adj.|สมบูรณ์แบบ|adj","perfectly|adv.|อย่างสมบูรณ์แบบ|daily","perform|v.|แสดง, ปฏิบัติงาน|verbs","performance|n.|การแสดง, ประสิทธิภาพการทำงาน|work","perfume|n.|น้ำหอม|daily",
+                "perhaps|adv.|บางที, อาจจะ|daily","period|n.|ช่วงเวลา, คาบเรียน|nature","permanent|adj.|ถาวร|adj","permission|n.|การอนุญาต|work","permit|v.|อนุญาต|verbs"
+            ],
+            Q: [
+                "qualification|n.|คุณสมบัติ, วุฒิการศึกษา|work","qualify|v.|มีคุณสมบัติเหมาะสม|verbs","quality|n.|คุณภาพ|work","quantity|n.|ปริมาณ, จำนวน|work","quarrel|n.|การทะเลาะวิวาท|people",
+                "quarter|n.|หนึ่งในสี่, 15 นาที|nature","queen|n.|พระราชินี|people","query|n.|คำถาม, ข้อสงสัย|tech","quest|n.|การค้นหา|travel","question|n.|คำถาม|tech",
+                "questionnaire|n.|แบบสอบถาม|work","queue|n.|แถว, คิว|travel","quick|adj.|รวดเร็ว|adj","quickly|adv.|อย่างรวดเร็ว|daily","quiet|adj.|เงียบ|adj",
+                "quietly|adv.|อย่างเงียบๆ|daily","quilt|n.|ผ้านวม|daily","quit|v.|เลิก, ลาออก|verbs","quite|adv.|ค่อนข้าง, ทีเดียว|daily","quiz|n.|การทดสอบย่อย|tech",
+                "quota|n.|โควตา, ส่วนแบ่ง|work","quotation|n.|คำพูดที่ยกมา, ใบเสนอราคา|work","quote|v.|อ้างอิงคำพูด|verbs","quaint|adj.|แปลกตาแต่น่ารักแบบโบราณ|adj","quake|v.|สั่นสะเทือน|nature",
+                "qualitative|adj.|เชิงคุณภาพ|tech","quantitative|adj.|เชิงปริมาณ|tech","quarantine|n.|การกักตัว|health","quarry|n.|เหมืองหิน|nature","quart|n.|ควอร์ต (หน่วยตวง)|food",
+                "quarterly|adj.|รายไตรมาส|work","quartz|n.|แร่ควอตซ์|nature","quash|v.|ปราบปราม, ยกเลิก|verbs","quay|n.|ท่าเทียบเรือ|travel","queasy|adj.|คลื่นไส้, พะอืดพะอม|health",
+                "queer|adj.|แปลกประหลาด|adj","quell|v.|ระงับ, สงบ|verbs","quench|v.|ดับกระหาย|food","querying|adj.|ที่สงสัย|adj","questionable|adj.|น่าสงสัย|adj",
+                "quibble|v.|เถียงเรื่องเล็กน้อย|verbs","quicken|v.|เร่งให้เร็วขึ้น|verbs","quicksand|n.|ทรายดูด|nature","quiescent|adj.|สงบนิ่ง|adj","quietude|n.|ความเงียบสงบ|nature",
+                "quill|n.|ขนปีกนก, ปากกาขนนก|daily","quince|n.|ผลควินซ์|food","quintessential|adj.|ที่เป็นแก่นแท้|adj","quintet|n.|กลุ่มห้าคน|daily","quirk|n.|ลักษณะแปลกเฉพาะตัว|people",
+                "quirky|adj.|แปลกๆ แต่น่าสนใจ|adj","quitter|n.|คนยอมแพ้ง่าย|people","quiver|v.|สั่นเทา|verbs","quixotic|adj.|เพ้อฝัน|adj","quizzical|adj.|ทำหน้าสงสัย|adj",
+                "quorum|n.|องค์ประชุม|work","quotable|adj.|ที่น่าอ้างอิง|adj","quotidian|adj.|ประจำวัน, ธรรมดา|adj","quotient|n.|ผลหาร|tech","qigong|n.|ชี่กง|health",
+                "quadrangle|n.|รูปสี่เหลี่ยม|tech","quadrant|n.|หนึ่งในสี่ส่วน|tech","quadruped|n.|สัตว์สี่เท้า|nature","quadruple|v.|เพิ่มขึ้นสี่เท่า|verbs","quagmire|n.|หล่มโคลน, สถานการณ์ยุ่งยาก|nature",
+                "quail|n.|นกกระทา|nature","qualified|adj.|ที่มีคุณสมบัติครบถ้วน|adj","qualifier|n.|รอบคัดเลือก|daily","qualm|n.|ความลังเลใจ|people","quandary|n.|ภาวะกลืนไม่เข้าคายไม่ออก|work",
+                "quantify|v.|วัดปริมาณ|verbs","quantum|n.|ควอนตัม|tech","quarrelsome|adj.|ชอบทะเลาะ|adj","quarterback|n.|ควอเตอร์แบ็ก|daily","quarterfinal|n.|รอบก่อนรองชนะเลิศ|daily",
+                "quartet|n.|วงดนตรีสี่ชิ้น|daily","quasar|n.|ควาซาร์ (วัตถุในอวกาศ)|nature","queenly|adj.|สง่างามดั่งราชินี|adj","quenchless|adj.|ที่ไม่รู้จักพอ|adj","questing|adj.|ที่แสวงหา|adj",
+                "questioner|n.|ผู้ตั้งคำถาม|people","questioning|n.|การซักถาม|work","quick-witted|adj.|ไหวพริบดี|adj","quicksilver|n.|ปรอท|nature","quieten|v.|ทำให้เงียบลง|verbs",
+                "quintuple|v.|เพิ่มขึ้นห้าเท่า|verbs","quip|n.|คำพูดคมคาย|people","quizzing|n.|การทดสอบ|tech","quoin|n.|มุมตึก|daily","quoit|n.|ห่วงโยนเล่น|daily"
+            ],
+            R: [
+                "rabbit|n.|กระต่าย|nature","race|n.|การแข่งขันความเร็ว, เชื้อชาติ|daily","racial|adj.|เกี่ยวกับเชื้อชาติ|people","rack|n.|ชั้นวางของ|daily","radar|n.|เรดาร์|tech",
+                "radiation|n.|รังสี|health","radical|adj.|ถอนรากถอนโคน, สุดโต่ง|adj","radio|n.|วิทยุ|tech","rag|n.|ผ้าขี้ริ้ว|daily","rage|n.|ความโกรธเกรี้ยว|people",
+                "raid|n.|การบุกจู่โจม|work","rail|n.|รางรถไฟ, ราว|travel","railroad|n.|ทางรถไฟ|travel","rain|n.|ฝน|nature","rainbow|n.|รุ้งกินน้ำ|nature",
+                "raincoat|n.|เสื้อกันฝน|daily","rainy|adj.|ฝนตกชุก|nature","raise|v.|ยกขึ้น, เลี้ยงดู, ขึ้นเงินเดือน|verbs","rake|n.|คราด|daily","rally|n.|การชุมนุม, การแข่งรถแรลลี่|travel",
+                "random|adj.|สุ่ม, บังเอิญ|adj","range|n.|ช่วง, ขอบเขต, เทือกเขา|work","rank|n.|อันดับ, ยศ|work","rapid|adj.|รวดเร็ว|adj","rapidly|adv.|อย่างรวดเร็ว|daily",
+                "rare|adj.|หายาก|adj","rarely|adv.|ไม่ค่อยจะ, นานๆ ครั้ง|daily","rat|n.|หนูตัวใหญ่|nature","rate|n.|อัตรา, ราคา|work","rather|adv.|ค่อนข้าง, มากกว่า|daily",
+                "ratio|n.|อัตราส่วน|tech","rational|adj.|มีเหตุผล|adj","raw|adj.|ดิบ|food","ray|n.|รังสี, แสงสว่าง|nature","reach|v.|ไปถึง, เอื้อมถึง|verbs",
+                "react|v.|ตอบสนอง, มีปฏิกิริยา|verbs","reaction|n.|ปฏิกิริยาตอบสนอง|health","read|v.|อ่าน|verbs","reader|n.|ผู้อ่าน|tech","readily|adv.|อย่างเต็มใจ, อย่างง่ายดาย|daily",
+                "reading|n.|การอ่าน|tech","ready|adj.|พร้อม|adj","real|adj.|จริง|adj","realistic|adj.|สมจริง|adj","reality|n.|ความเป็นจริง|people",
+                "realize|v.|ตระหนัก, นึกขึ้นได้|verbs","really|adv.|จริงๆ|daily","realm|n.|อาณาจักร, ขอบเขต|work","rear|n.|ด้านหลัง|travel","reason|n.|เหตุผล|work",
+                "reasonable|adj.|สมเหตุสมผล, ราคาย่อมเยา|adj","rebel|n.|กบฏ|people","recall|v.|จำได้, เรียกคืน|verbs","receipt|n.|ใบเสร็จรับเงิน|work","receive|v.|ได้รับ|verbs",
+                "recent|adj.|ล่าสุด, เมื่อเร็วๆ นี้|adj","recently|adv.|เมื่อเร็วๆ นี้|daily","reception|n.|แผนกต้อนรับ, งานเลี้ยงต้อนรับ|travel","recipe|n.|สูตรอาหาร|food","recognize|v.|จำได้, ยอมรับ|verbs",
+                "recommend|v.|แนะนำ|verbs","recommendation|n.|คำแนะนำ|work","record|n.|บันทึก, สถิติ, แผ่นเสียง|tech","recover|v.|ฟื้นตัว, ได้กลับคืน|health","recovery|n.|การฟื้นตัว|health",
+                "recreation|n.|นันทนาการ|daily","recruit|v.|รับสมัครพนักงาน|work","red|adj.|สีแดง|adj","reduce|v.|ลดลง|verbs","reduction|n.|การลดลง|work",
+                "refer|v.|อ้างถึง, ส่งต่อ|verbs","reference|n.|การอ้างอิง|tech","reflect|v.|สะท้อน|verbs","reflection|n.|เงาสะท้อน, การไตร่ตรอง|nature","reform|n.|การปฏิรูป|work",
+                "refrigerator|n.|ตู้เย็น|daily","refugee|n.|ผู้ลี้ภัย|people","refund|n.|การคืนเงิน|work","refuse|v.|ปฏิเสธ|verbs","regard|v.|ถือว่า, ความนับถือ|verbs",
+                "regarding|prep.|เกี่ยวกับ|work","regardless|adv.|โดยไม่คำนึงถึง|daily","region|n.|ภูมิภาค|travel","regional|adj.|ระดับภูมิภาค|travel","register|v.|ลงทะเบียน|verbs",
+                "registration|n.|การลงทะเบียน|work","regret|v.|เสียใจภายหลัง|verbs","regular|adj.|สม่ำเสมอ, ปกติ|adj","regularly|adv.|อย่างสม่ำเสมอ|daily","regulate|v.|ควบคุมดูแล|work",
+                "regulation|n.|กฎระเบียบ|work","reject|v.|ปฏิเสธ, คัดออก|verbs","relate|v.|เกี่ยวข้อง|verbs","related|adj.|ที่เกี่ยวข้องกัน|adj","relation|n.|ความสัมพันธ์|people"
+            ],
+            S: [
+                "sad|adj.|เศร้า|adj","sadly|adv.|อย่างน่าเศร้า|daily","sadness|n.|ความเศร้า|people","safe|adj.|ปลอดภัย|adj","safely|adv.|อย่างปลอดภัย|travel",
+                "safety|n.|ความปลอดภัย|work","sail|v.|แล่นเรือใบ|travel","sailor|n.|กะลาสีเรือ|people","salad|n.|สลัด|food","salary|n.|เงินเดือน|work",
+                "sale|n.|การขาย, การลดราคา|work","salesman|n.|พนักงานขาย|people","salt|n.|เกลือ|food","salty|adj.|เค็ม|food","same|adj.|เหมือนกัน|adj",
+                "sample|n.|ตัวอย่าง|work","sand|n.|ทราย|nature","sandwich|n.|แซนด์วิช|food","satellite|n.|ดาวเทียม|tech","satisfaction|n.|ความพึงพอใจ|work",
+                "satisfied|adj.|พึงพอใจ|adj","satisfy|v.|ทำให้พอใจ|verbs","sauce|n.|ซอส, น้ำจิ้ม|food","sausage|n.|ไส้กรอก|food","save|v.|บันทึก, ประหยัด, ช่วยชีวิต|verbs",
+                "savings|n.|เงินออม|work","say|v.|พูด|verbs","scale|n.|ขนาด, มาตราส่วน, ตาชั่ง|work","scan|v.|สแกน, กวาดสายตา|tech","scandal|n.|เรื่องอื้อฉาว|people",
+                "scar|n.|แผลเป็น|health","scarce|adj.|ขาดแคลน, หายาก|adj","scare|v.|ทำให้ตกใจกลัว|verbs","scared|adj.|กลัว|adj","scarf|n.|ผ้าพันคอ|daily",
+                "scene|n.|ฉาก, สถานที่เกิดเหตุ|daily","scenery|n.|ทิวทัศน์|travel","schedule|n.|ตารางเวลา|work","scheme|n.|แผนการ, โครงการ|work","scholar|n.|นักวิชาการ|people",
+                "scholarship|n.|ทุนการศึกษา|tech","school|n.|โรงเรียน|tech","science|n.|วิทยาศาสตร์|tech","scientific|adj.|ทางวิทยาศาสตร์|tech","scientist|n.|นักวิทยาศาสตร์|people",
+                "scissors|n.|กรรไกร|daily","scold|v.|ดุ, ว่ากล่าว|verbs","scope|n.|ขอบเขต|work","score|n.|คะแนน|daily","scratch|v.|เกา, ขูด|verbs",
+                "scream|v.|กรีดร้อง|verbs","screen|n.|หน้าจอ|tech","screw|n.|สกรู, นอต|daily","script|n.|บทละคร, สคริปต์|tech","sea|n.|ทะเล|nature",
+                "seafood|n.|อาหารทะเล|food","seal|n.|แมวน้ำ, ตราประทับ|nature","search|v.|ค้นหา|verbs","season|n.|ฤดูกาล|nature","seat|n.|ที่นั่ง|travel",
+                "second|n.|วินาที, ลำดับที่สอง|nature","secondary|adj.|รอง, ระดับมัธยม|tech","secret|n.|ความลับ|people","secretary|n.|เลขานุการ|work","section|n.|ส่วน, แผนก|work",
+                "sector|n.|ภาคส่วน|work","secure|adj.|ปลอดภัย, มั่นคง|adj","security|n.|ความปลอดภัย|tech","see|v.|เห็น|verbs","seed|n.|เมล็ดพันธุ์|nature",
+                "seek|v.|ค้นหา, แสวงหา|verbs","seem|v.|ดูเหมือนว่า|verbs","seize|v.|ยึด, จับกุม|verbs","seldom|adv.|ไม่ค่อยจะ|daily","select|v.|เลือก|verbs",
+                "selection|n.|การคัดเลือก|work","self|n.|ตนเอง|people","selfish|adj.|เห็นแก่ตัว|adj","sell|v.|ขาย|verbs","seller|n.|ผู้ขาย|work",
+                "semester|n.|ภาคการศึกษา|tech","send|v.|ส่ง|verbs","senior|adj.|อาวุโส, รุ่นพี่|people","sense|n.|ประสาทสัมผัส, ความรู้สึก|health","sensible|adj.|มีเหตุผล|adj",
+                "sensitive|adj.|อ่อนไหวง่าย, แพ้ง่าย|adj","sentence|n.|ประโยค, คำพิพากษา|tech","separate|v.|แยกออก|verbs","separately|adv.|แยกกัน|daily","sequence|n.|ลำดับ|tech",
+                "series|n.|ซีรีส์, ชุด|daily","serious|adj.|จริงจัง, ร้ายแรง|adj","seriously|adv.|อย่างจริงจัง|daily","servant|n.|คนรับใช้|people","serve|v.|บริการ, เสิร์ฟ|verbs"
+            ],
+            T: [
+                "table|n.|โต๊ะ, ตาราง|daily","tablet|n.|แท็บเล็ต, ยาเม็ด|tech","tackle|v.|รับมือ, จัดการ|verbs","tail|n.|หาง|nature","tailor|n.|ช่างตัดเสื้อ|people",
+                "take|v.|เอา, พาไป, ใช้เวลา|verbs","tale|n.|นิทาน, เรื่องเล่า|daily","talent|n.|พรสวรรค์|people","talented|adj.|มีพรสวรรค์|adj","talk|v.|พูดคุย|verbs",
+                "tall|adj.|สูง|adj","tame|adj.|เชื่อง|nature","tap|n.|ก๊อกน้ำ, แตะเบาๆ|daily","tape|n.|เทปกาว, เทปบันทึก|daily","target|n.|เป้าหมาย|work",
+                "task|n.|ภารกิจ, ชิ้นงาน|work","taste|v.|ชิม, รสชาติ|food","tasty|adj.|อร่อย|food","tax|n.|ภาษี|work","taxi|n.|รถแท็กซี่|travel",
+                "tea|n.|ชา|food","teach|v.|สอน|verbs","teacher|n.|ครู, อาจารย์|people","teaching|n.|การสอน|tech","team|n.|ทีม|work",
+                "teamwork|n.|การทำงานเป็นทีม|work","tear|n.|น้ำตา, ฉีกขาด|health","tease|v.|หยอกล้อ|verbs","technical|adj.|ทางเทคนิค|tech","technique|n.|เทคนิค|tech",
+                "technology|n.|เทคโนโลยี|tech","teenager|n.|วัยรุ่น|people","telephone|n.|โทรศัพท์|tech","television|n.|โทรทัศน์|daily","tell|v.|บอก, เล่า|verbs",
+                "temper|n.|อารมณ์, ความฉุนเฉียว|people","temperature|n.|อุณหภูมิ, ไข้|health","temple|n.|วัด|travel","temporary|adj.|ชั่วคราว|adj","tempt|v.|ยั่วยวน, ล่อใจ|verbs",
+                "ten|n.|สิบ|daily","tenant|n.|ผู้เช่า|people","tend|v.|มีแนวโน้ม, ดูแล|verbs","tendency|n.|แนวโน้ม|work","tender|adj.|นุ่ม, อ่อนโยน|food",
+                "tennis|n.|เทนนิส|daily","tense|adj.|ตึงเครียด, กาล(ไวยากรณ์)|adj","tension|n.|ความตึงเครียด|health","tent|n.|เต็นท์|travel","term|n.|เทอม, ภาคเรียน, ข้อกำหนด|tech",
+                "terminal|n.|อาคารผู้โดยสาร|travel","terrible|adj.|แย่มาก, ร้ายแรง|adj","terribly|adv.|อย่างมาก, อย่างแย่|daily","terrific|adj.|ยอดเยี่ยมมาก|adj","territory|n.|อาณาเขต, ดินแดน|travel",
+                "terror|n.|ความหวาดกลัว|people","test|n.|การทดสอบ, ข้อสอบ|tech","text|n.|ข้อความตัวอักษร|tech","textbook|n.|หนังสือเรียน|tech","texture|n.|เนื้อสัมผัส|food",
+                "than|conj.|กว่า|daily","thank|v.|ขอบคุณ|verbs","thankful|adj.|รู้สึกขอบคุณ|adj","thanks|n.|คำขอบคุณ|daily","that|pron.|นั่น, ที่|daily",
+                "the|art.|คำนำหน้านามชี้เฉพาะ|daily","theater|n.|โรงละคร, โรงหนัง|travel","their|pron.|ของพวกเขา|people","theirs|pron.|ของพวกเขา|people","them|pron.|พวกเขา (กรรม)|people",
+                "theme|n.|แก่นเรื่อง, ธีม|work","themselves|pron.|ตัวพวกเขาเอง|people","then|adv.|จากนั้น, ตอนนั้น|nature","theory|n.|ทฤษฎี|tech","therapy|n.|การบำบัดรักษา|health",
+                "there|adv.|ที่นั่น|travel","therefore|adv.|ดังนั้น|work","thermometer|n.|เครื่องวัดอุณหภูมิ|health","these|pron.|เหล่านี้|daily","they|pron.|พวกเขา|people",
+                "thick|adj.|หนา|adj","thief|n.|ขโมย, โจร|people","thin|adj.|บาง, ผอม|adj","thing|n.|สิ่งของ|daily","think|v.|คิด|verbs",
+                "thinking|n.|ความคิด|tech","third|n.|ลำดับที่สาม|daily","thirst|n.|ความกระหายน้ำ|food","thirsty|adj.|กระหายน้ำ|food","thirteen|n.|สิบสาม|daily",
+                "thirty|n.|สามสิบ|daily","this|pron.|นี้|daily","thorough|adj.|ละเอียดถี่ถ้วน|adj","those|pron.|เหล่านั้น|daily","though|conj.|แม้ว่า|daily"
+            ],
+            U: [
+                "ugly|adj.|น่าเกลียด|adj","ultimate|adj.|ที่สุด, ขั้นสุดท้าย|adj","ultimately|adv.|ในที่สุด|daily","umbrella|n.|ร่ม|daily","unable|adj.|ไม่สามารถ|adj",
+                "unaware|adj.|ไม่รู้ตัว|adj","uncertain|adj.|ไม่แน่นอน|adj","uncle|n.|ลุง, น้าชาย, อาชาย|people","uncomfortable|adj.|ไม่สะดวกสบาย, อึดอัด|adj","unconscious|adj.|หมดสติ|health",
+                "under|prep.|ใต้, ข้างล่าง|daily","undergo|v.|ผ่าน, ประสบกับ|verbs","underground|adj.|ใต้ดิน|travel","underline|v.|ขีดเส้นใต้|tech","underlying|adj.|ที่เป็นพื้นฐาน|adj",
+                "understand|v.|เข้าใจ|verbs","understanding|n.|ความเข้าใจ|people","undertake|v.|รับทำ, ดำเนินการ|verbs","undo|v.|ยกเลิกการทำ|tech","undoubtedly|adv.|อย่างไม่ต้องสงสัย|daily",
+                "uneasy|adj.|ไม่สบายใจ, กังวล|adj","unemployed|adj.|ว่างงาน|work","unemployment|n.|การว่างงาน|work","unexpected|adj.|ไม่คาดคิด|adj","unfair|adj.|ไม่ยุติธรรม|adj",
+                "unfortunate|adj.|โชคร้าย, น่าเสียดาย|adj","unfortunately|adv.|โชคร้ายที่, น่าเสียดายที่|daily","unhappy|adj.|ไม่มีความสุข|adj","uniform|n.|เครื่องแบบ|daily","union|n.|สหภาพ, การรวมตัว|work",
+                "unique|adj.|มีเอกลักษณ์เฉพาะตัว|adj","unit|n.|หน่วย, บทเรียน|tech","unite|v.|รวมเป็นหนึ่ง|verbs","united|adj.|ที่รวมกัน|adj","unity|n.|ความสามัคคี|people",
+                "universal|adj.|สากล, ทั่วไป|adj","universe|n.|จักรวาล|nature","university|n.|มหาวิทยาลัย|tech","unknown|adj.|ไม่เป็นที่รู้จัก|adj","unless|conj.|เว้นแต่ว่า|daily",
+                "unlike|prep.|ไม่เหมือนกับ|daily","unlikely|adj.|ไม่น่าจะเป็นไปได้|adj","unlimited|adj.|ไม่จำกัด|adj","unload|v.|ขนของลง|verbs","unlock|v.|ปลดล็อก|verbs",
+                "unlucky|adj.|โชคร้าย|adj","unnecessary|adj.|ไม่จำเป็น|adj","unpleasant|adj.|ไม่น่าพอใจ|adj","unpopular|adj.|ไม่เป็นที่นิยม|adj","unprecedented|adj.|ที่ไม่เคยเกิดขึ้นมาก่อน|adj",
+                "unpredictable|adj.|คาดเดาไม่ได้|adj","unreal|adj.|ไม่จริง, เหลือเชื่อ|adj","unreasonable|adj.|ไม่มีเหตุผล|adj","unsafe|adj.|ไม่ปลอดภัย|adj","unsuccessful|adj.|ไม่ประสบความสำเร็จ|adj",
+                "until|prep.|จนกระทั่ง|nature","unusual|adj.|ผิดปกติ, ไม่ธรรมดา|adj","unusually|adv.|อย่างผิดปกติ|daily","unwilling|adj.|ไม่เต็มใจ|adj","up|adv.|ขึ้น, ข้างบน|daily",
+                "update|v.|อัปเดต, ปรับปรุงข้อมูล|tech","upgrade|v.|อัปเกรด, ยกระดับ|tech","uphold|v.|สนับสนุน, รักษาไว้|verbs","upload|v.|อัปโหลด|tech","upon|prep.|บน, เมื่อ|daily",
+                "upper|adj.|ส่วนบน|adj","upright|adj.|ตั้งตรง, ซื่อตรง|adj","upset|adj.|เสียใจ, อารมณ์เสีย|adj","upside down|adv.|กลับหัวกลับหาง|daily","upstairs|adv.|ชั้นบน|daily",
+                "upward|adv.|ขึ้นข้างบน|travel","urban|adj.|ในเมือง|travel","urge|v.|กระตุ้น, ผลักดัน|verbs","urgent|adj.|เร่งด่วน|adj","urgently|adv.|อย่างเร่งด่วน|work",
+                "us|pron.|พวกเรา (กรรม)|people","usage|n.|การใช้งาน|tech","use|v.|ใช้|verbs","used|adj.|มือสอง, เคยชิน|adj","useful|adj.|มีประโยชน์|adj",
+                "useless|adj.|ไร้ประโยชน์|adj","user|n.|ผู้ใช้งาน|tech","usual|adj.|ปกติ, ตามเคย|adj","usually|adv.|โดยปกติ|daily","utensil|n.|เครื่องใช้ในครัว|food",
+                "utility|n.|สาธารณูปโภค, ประโยชน์ใช้สอย|work","utilize|v.|ใช้ประโยชน์|verbs","utmost|adj.|สูงสุด|adj","utter|v.|เปล่งเสียง, พูด|verbs","utterly|adv.|อย่างสิ้นเชิง|daily",
+                "unveil|v.|เปิดเผย, เปิดตัว|work","unwind|v.|ผ่อนคลาย|daily","unworthy|adj.|ไม่คู่ควร|adj","upbeat|adj.|ร่าเริง, มองโลกในแง่ดี|adj","upcoming|adj.|ที่กำลังจะมาถึง|adj"
+            ],
+            V: [
+                "vacancy|n.|ตำแหน่งงานว่าง, ห้องว่าง|work","vacant|adj.|ว่าง|adj","vacation|n.|วันหยุดพักผ่อน|travel","vaccinate|v.|ฉีดวัคซีน|health","vaccine|n.|วัคซีน|health",
+                "vacuum|n.|เครื่องดูดฝุ่น, สุญญากาศ|daily","vague|adj.|คลุมเครือ, ไม่ชัดเจน|adj","vain|adj.|ไร้ผล, หลงตัวเอง|adj","valid|adj.|มีผลบังคับใช้, สมเหตุสมผล|adj","valley|n.|หุบเขา|nature",
+                "valuable|adj.|มีค่า|adj","value|n.|คุณค่า, มูลค่า|work","van|n.|รถตู้|travel","vanilla|n.|วานิลลา|food","vanish|v.|หายวับไป|verbs",
+                "vapor|n.|ไอน้ำ|nature","variable|adj.|แปรปรวน, ตัวแปร|tech","variation|n.|ความแปรผัน, ความแตกต่าง|work","varied|adj.|หลากหลาย|adj","variety|n.|ความหลากหลาย|daily",
+                "various|adj.|หลากหลาย|adj","vary|v.|แตกต่างกันไป|verbs","vase|n.|แจกัน|daily","vast|adj.|กว้างใหญ่ไพศาล|adj","vegetable|n.|ผัก|food",
+                "vegetarian|n.|ผู้ทานมังสวิรัติ|food","vehicle|n.|ยานพาหนะ|travel","veil|n.|ผ้าคลุมหน้า|daily","vein|n.|เส้นเลือดดำ|health","velocity|n.|ความเร็ว|tech",
+                "velvet|n.|ผ้ากำมะหยี่|daily","vendor|n.|ผู้ขายของ|work","venture|n.|กิจการที่มีความเสี่ยง|work","venue|n.|สถานที่จัดงาน|travel","verb|n.|คำกริยา|tech",
+                "verbal|adj.|ด้วยวาจา|people","verdict|n.|คำตัดสิน|work","verify|v.|ตรวจสอบยืนยัน|verbs","versatile|adj.|สารพัดประโยชน์|adj","verse|n.|บทกวี, ท่อนเพลง|tech",
+                "version|n.|เวอร์ชัน, ฉบับ|tech","versus|prep.|ปะทะ, แข่งกับ|daily","vertical|adj.|แนวตั้ง|tech","very|adv.|มาก|daily","vessel|n.|เรือเดินสมุทร, ภาชนะ|travel",
+                "vest|n.|เสื้อกั๊ก|daily","veteran|n.|ทหารผ่านศึก, ผู้มีประสบการณ์สูง|people","veterinarian|n.|สัตวแพทย์|health","via|prep.|โดยผ่านทาง|travel","viable|adj.|ที่เป็นไปได้|adj",
+                "vibrate|v.|สั่นสะเทือน|verbs","vice|n.|ความชั่วร้าย, รอง|people","vicinity|n.|บริเวณใกล้เคียง|travel","victim|n.|เหยื่อ, ผู้เคราะห์ร้าย|people","victory|n.|ชัยชนะ|daily",
+                "video|n.|วิดีโอ|tech","view|n.|ทิวทัศน์, มุมมอง|travel","viewer|n.|ผู้ชม|people","viewpoint|n.|จุดยืน, มุมมอง|work","vigorous|adj.|แข็งแรง, กระฉับกระเฉง|adj",
+                "village|n.|หมู่บ้าน|travel","villager|n.|ชาวบ้าน|people","vinegar|n.|น้ำส้มสายชู|food","violate|v.|ละเมิด, ฝ่าฝืน|verbs","violation|n.|การละเมิด|work",
+                "violence|n.|ความรุนแรง|people","violent|adj.|รุนแรง|adj","violet|adj.|สีม่วง, ดอกไวโอเล็ต|nature","violin|n.|ไวโอลิน|daily","virtual|adj.|เสมือนจริง|tech",
+                "virtually|adv.|เกือบจะ, เสมือน|tech","virtue|n.|คุณธรรม, ความดี|people","virus|n.|ไวรัส|health","visa|n.|วีซ่า|travel","visible|adj.|มองเห็นได้|adj",
+                "vision|n.|การมองเห็น, วิสัยทัศน์|work","visit|v.|เยี่ยมชม, ไปหา|verbs","visitor|n.|ผู้มาเยี่ยมชม|travel","visual|adj.|เกี่ยวกับการมองเห็น|tech","vital|adj.|สำคัญยิ่ง, จำเป็นต่อชีวิต|adj",
+                "vitamin|n.|วิตามิน|health","vivid|adj.|มีชีวิตชีวา, ชัดเจน|adj","vocabulary|n.|คำศัพท์|tech","vocal|adj.|เกี่ยวกับเสียงร้อง|daily","vocation|n.|อาชีพ|work",
+                "voice|n.|เสียงพูด|people","void|adj.|เป็นโมฆะ, ว่างเปล่า|adj","volcano|n.|ภูเขาไฟ|nature","volleyball|n.|วอลเลย์บอล|daily","volume|n.|ระดับเสียง, ปริมาตร|tech",
+                "voluntary|adj.|โดยสมัครใจ|adj","volunteer|n.|อาสาสมัคร|people","vote|v.|ลงคะแนนเสียง|verbs","voter|n.|ผู้มีสิทธิเลือกตั้ง|people","voyage|n.|การเดินทางไกลทางทะเล|travel"
+            ],
+            W: [
+                "wage|n.|ค่าจ้าง|work","wagon|n.|เกวียน, รถเข็น|travel","waist|n.|เอว|health","wait|v.|รอ|verbs","waiter|n.|พนักงานเสิร์ฟชาย|food",
+                "waitress|n.|พนักงานเสิร์ฟหญิง|food","wake|v.|ตื่นนอน|verbs","walk|v.|เดิน|verbs","wall|n.|กำแพง, ผนัง|daily","wallet|n.|กระเป๋าสตางค์|daily",
+                "wander|v.|เดินเตร่, เร่ร่อน|verbs","want|v.|ต้องการ, อยากได้|verbs","war|n.|สงคราม|people","wardrobe|n.|ตู้เสื้อผ้า|daily","warehouse|n.|โกดังสินค้า|work",
+                "warm|adj.|อบอุ่น|adj","warmth|n.|ความอบอุ่น|nature","warn|v.|เตือน|verbs","warning|n.|คำเตือน|travel","warranty|n.|การรับประกันสินค้า|work",
+                "warrior|n.|นักรบ|people","wash|v.|ล้าง, ซัก|verbs","washing machine|n.|เครื่องซักผ้า|daily","waste|v.|สิ้นเปลือง, ขยะ|verbs","watch|v.|ดู, นาฬิกาข้อมือ|verbs",
+                "water|n.|น้ำ|food","waterfall|n.|น้ำตก|nature","watermelon|n.|แตงโม|food","wave|n.|คลื่น, โบกมือ|nature","way|n.|ทาง, วิธีการ|travel",
+                "we|pron.|พวกเรา|people","weak|adj.|อ่อนแอ, อ่อน|adj","weakness|n.|จุดอ่อน, ความอ่อนแอ|work","wealth|n.|ความมั่งคั่ง|work","wealthy|adj.|มั่งคั่ง, ร่ำรวย|adj",
+                "weapon|n.|อาวุธ|people","wear|v.|สวมใส่|verbs","weather|n.|สภาพอากาศ|nature","weave|v.|ทอผ้า, สาน|verbs","web|n.|เว็บ, ใยแมงมุม|tech",
+                "website|n.|เว็บไซต์|tech","wedding|n.|งานแต่งงาน|people","weed|n.|วัชพืช|nature","week|n.|สัปดาห์|nature","weekday|n.|วันธรรมดา (จันทร์-ศุกร์)|nature",
+                "weekend|n.|วันหยุดสุดสัปดาห์|nature","weekly|adj.|รายสัปดาห์|work","weigh|v.|ชั่งน้ำหนัก|verbs","weight|n.|น้ำหนัก|health","weird|adj.|แปลกประหลาด|adj",
+                "welcome|v.|ยินดีต้อนรับ|verbs","welfare|n.|สวัสดิการ|work","well|adv.|อย่างดี, สบายดี|daily","well-being|n.|ความเป็นอยู่ที่ดี|health","west|n.|ทิศตะวันตก|nature",
+                "western|adj.|ทางตะวันตก|nature","wet|adj.|เปียก|adj","whale|n.|ปลาวาฬ|nature","what|pron.|อะไร|daily","whatever|pron.|อะไรก็ตาม|daily",
+                "wheat|n.|ข้าวสาลี|food","wheel|n.|ล้อ|travel","wheelchair|n.|รถเข็นผู้ป่วย|health","when|adv.|เมื่อไหร่|nature","whenever|conj.|เมื่อใดก็ตาม|daily",
+                "where|adv.|ที่ไหน|travel","whereas|conj.|ในขณะที่|work","wherever|conj.|ที่ไหนก็ตาม|travel","whether|conj.|ไม่ว่าจะ|daily","which|pron.|อันไหน, ซึ่ง|daily",
+                "while|conj.|ในขณะที่|nature","whip|v.|ตี, แส้|food","whisper|v.|กระซิบ|verbs","whistle|n.|นกหวีด, ผิวปาก|daily","white|adj.|สีขาว|adj",
+                "who|pron.|ใคร|people","whoever|pron.|ใครก็ตาม|people","whole|adj.|ทั้งหมด|daily","wholesale|n.|การขายส่ง|work","whom|pron.|ใคร (กรรม)|people",
+                "whose|pron.|ของใคร|people","why|adv.|ทำไม|daily","wicked|adj.|ชั่วร้าย|adj","wide|adj.|กว้าง|adj","widely|adv.|อย่างกว้างขวาง|daily",
+                "widen|v.|ขยายให้กว้างขึ้น|verbs","widow|n.|แม่ม่าย|people","width|n.|ความกว้าง|daily","wife|n.|ภรรยา|people","wild|adj.|ป่า, ดุร้าย|nature",
+                "wildlife|n.|สัตว์ป่า|nature","will|v.|จะ, ความตั้งใจ, พินัยกรรม|verbs","willing|adj.|เต็มใจ|adj","win|v.|ชนะ|verbs","wind|n.|ลม|nature"
+            ],
+            X: [
+                "x-ray|n.|รังสีเอกซ์, การเอกซเรย์|health","xenophobia|n.|ความกลัวหรือเกลียดชังชาวต่างชาติ|people","xerox|v.|ถ่ายเอกสาร|work","xylophone|n.|ระนาดฝรั่ง|daily","x-axis|n.|แกนนอน (แกน X)|tech",
+                "xenon|n.|ก๊าซซีนอน|nature","xylem|n.|ท่อลำเลียงน้ำของพืช|nature","xeric|adj.|ที่แห้งแล้งมาก|nature","xylography|n.|ศิลปะการแกะสลักไม้|tech","xanthic|adj.|ที่มีสีเหลือง|adj",
+                "xebec|n.|เรือใบสามเสาขนาดเล็ก|travel","xenial|adj.|มีอัธยาศัยไมตรีต่อแขก|adj","xenolith|n.|หินแปลกปลอมในหินอัคนี|nature","xerarch|adj.|ที่เจริญเติบโตในที่แห้งแล้ง|nature","xeriscape|n.|การจัดสวนแบบประหยัดน้ำ|nature",
+                "xeroderma|n.|โรคผิวหนังแห้งผิดปกติ|health","xerography|n.|การพิมพ์แบบแห้ง|tech","xerophilous|adj.|ที่ทนความแห้งแล้งได้ดี|nature","xerophyte|n.|พืชทนแล้ง (เช่น กระบองเพชร)|nature","xiphoid|adj.|รูปดาบ|adj",
+                "x-rated|adj.|สำหรับผู้ใหญ่เท่านั้น|daily","x-chromosome|n.|โครโมโซมเอกซ์|health","x-factor|n.|ปัจจัยพิเศษที่คาดไม่ถึง|work","x-height|n.|ความสูงของตัวอักษรพิมพ์เล็ก|tech","x-mark|n.|เครื่องหมายกากบาท|daily",
+                "xenogenesis|n.|การเกิดลูกหลานที่แตกต่างจากพ่อแม่|tech","xenograft|n.|การปลูกถ่ายอวัยวะข้ามสายพันธุ์|health","xenophile|n.|ผู้ที่ชื่นชอบวัฒนธรรมต่างชาติ|people","x-band|n.|ย่านความถี่เรดาร์|tech","x-intercept|n.|จุดตัดแกน X|tech",
+                "x-linked|adj.|ที่ถ่ายทอดทางโครโมโซม X|health","x-ray diffraction|n.|การเลี้ยวเบนของรังสีเอกซ์|tech","x-ray tube|n.|หลอดรังสีเอกซ์|tech","xanthan|n.|สารเพิ่มความข้นหนืดในอาหาร|food","xanthate|n.|สารเคมีในอุตสาหกรรมเหมือง|work",
+                "xanthoma|n.|ตุ่มไขมันใต้ผิวหนัง|health","xanthophyll|n.|รงควัตถุสีเหลืองในพืช|nature","xanthous|adj.|มีผมหรือผิวสีเหลือง|adj","xenia|n.|การต้อนรับขับสู้ตามธรรมเนียมกรีก|people","xenobiotic|n.|สารแปลกปลอมในสิ่งมีชีวิต|health",
+                "xenocryst|n.|ผลึกแปลกปลอมในหิน|nature","xenodiagnosis|n.|การวินิจฉัยโรคโดยใช้พาหะ|health","xenogamy|n.|การผสมข้ามต้น|nature","xenomorphic|adj.|ที่มีรูปร่างผิดปกติ|adj","xenon lamp|n.|หลอดไฟซีนอน|tech",
+                "xenotransplant|n.|การปลูกถ่ายอวัยวะจากสัตว์สู่คน|health","xerafin|n.|เหรียญเงินโบราณ|work","xeres|n.|เหล้าเชอร์รี|food","xericity|n.|สภาพความแห้งแล้ง|nature","xerodermia|n.|ผิวแห้งกร้าน|health",
+                "xerographic|adj.|เกี่ยวกับการถ่ายเอกสาร|tech","xeroma|n.|ภาวะตาแห้งผิดปกติ|health","xerophagy|n.|การกินอาหารแห้ง|food","xerophthalmia|n.|โรคตาแห้งจากการขาดวิตามินเอ|health","xerosis|n.|ภาวะเนื้อเยื่อแห้ง|health",
+                "xerothermic|adj.|ที่ร้อนและแห้งแล้ง|nature","xiphisternum|n.|ปลายกระดูกอก|health","xiphosuran|n.|สัตว์จำพวกแมงดาทะเล|nature","xo|n.|สัญลักษณ์จูบและกอด (XOXO)|daily","xylan|n.|สารโพลีแซ็กคาไรด์ในผนังเซลล์พืช|nature",
+                "xylene|n.|สารไซลีน (ตัวทำละลาย)|tech","xylocarp|n.|ผลไม้ที่มีเปลือกแข็งเหมือนไม้|nature","xyloid|adj.|คล้ายไม้|adj","xylophagous|adj.|ที่กินเนื้อไม้เป็นอาหาร|nature","xylophone player|n.|นักเล่นระนาดฝรั่ง|people",
+                "xylophonist|n.|นักดนตรีระนาดฝรั่ง|people","xylose|n.|น้ำตาลไซโลส|food","xylotomy|n.|การตัดเนื้อไม้เพื่อศึกษา|tech","xyster|n.|เครื่องมือขูดกระดูกในการผ่าตัด|health","xystus|n.|ระเบียงทางเดินในสวนกรีกโบราณ|travel",
+                "x-coordinate|n.|พิกัดแกน X|tech","x-dimension|n.|มิติตามแนวนอน|tech","x-rayed|v.|ได้รับการเอกซเรย์|health","x-raying|n.|การฉายรังสีเอกซ์|health","x-ray machine|n.|เครื่องเอกซเรย์|health",
+                "x-ray vision|n.|สายตามองทะลุ|tech","xeniality|n.|ความเป็นมิตรต่อแขกผู้มาเยือน|people","xenocracy|n.|การปกครองโดยชาวต่างชาติ|work","xenocurrency|n.|สกุลเงินที่ซื้อขายนอกประเทศ|work","xenodochium|n.|ที่พักสำหรับคนแปลกหน้าหรือผู้แสวงบุญ|travel",
+                "xenogamous|adj.|ที่ผสมเกสรข้ามต้น|nature","xenolithically|adv.|ในลักษณะหินแปลกปลอม|nature","xenomania|n.|ความคลั่งไคล้ของต่างชาติ|people","xenomorphic rock|n.|หินผลึกไม่สมบูรณ์|nature","xenon flash|n.|แฟลชซีนอน|tech",
+                "xenophobic|adj.|ที่เกลียดกลัวชาวต่างชาติ|adj","xerarch succession|n.|การเปลี่ยนแปลงแทนที่ในที่แห้งแล้ง|nature","xeric habitat|n.|ถิ่นที่อยู่แบบแห้งแล้ง|nature","xeriscaping|n.|การจัดสวนทนแล้ง|nature","xerothermic index|n.|ดัชนีความร้อนแล้ง|nature",
+                "xiphoid process|n.|กระดูกลิ้นปี่|health","xmas|n.|วันคริสต์มาส (คำย่อ)|daily","xoxo|n.|กอดและจูบ|daily","x-ray technician|n.|นักรังสีเทคนิค|people","xylitol|n.|ไซลิทอล (สารให้ความหวาน)|food"
+            ],
+            Y: [
+                "yacht|n.|เรือยอชต์|travel","yam|n.|มันเทศ, หัวมัน|food","yard|n.|สนามหญ้า, หลา (หน่วยวัด)|daily","yarn|n.|เส้นด้าย, เรื่องเล่า|daily","yawn|v.|หาว|verbs",
+                "year|n.|ปี|nature","yearly|adj.|รายปี, ประจำปี|work","yeast|n.|ยีสต์|food","yell|v.|ตะโกน|verbs","yellow|adj.|สีเหลือง|adj",
+                "yes|adv.|ใช่|daily","yesterday|adv.|เมื่อวานนี้|nature","yet|adv.|ยัง, แต่ทว่า|daily","yield|v.|ให้ผลผลิต, ยอมจำนน|verbs","yoga|n.|โยคะ|health",
+                "yogurt|n.|โยเกิร์ต|food","yolk|n.|ไข่แดง|food","you|pron.|คุณ, พวกคุณ|people","young|adj.|อายุน้อย, หนุ่มสาว|adj","youngster|n.|วัยรุ่น, เด็กหนุ่มสาว|people",
+                "your|pron.|ของคุณ|people","yours|pron.|ของคุณ|people","yourself|pron.|ตัวคุณเอง|people","youth|n.|เยาวชน, วัยหนุ่มสาว|people","youthful|adj.|ดูอ่อนเยาว์|adj",
+                "yummy|adj.|อร่อยมาก (ภาษาพูด)|food","yak|n.|จามรี|nature","yammer|v.|บ่นพึมพำ|verbs","yank|v.|กระชาก, ดึงแรงๆ|verbs","yardstick|n.|ไม้บรรทัดวัด, เกณฑ์วัด|work",
+                "yearbook|n.|หนังสือรุ่น|tech","yearlong|adj.|ตลอดทั้งปี|nature","yearn|v.|โหยหา, ปรารถนาอย่างแรงกล้า|verbs","yearning|n.|ความโหยหา|people","yeasty|adj.|ที่มียีสต์, คึกคัก|adj",
+                "yellowish|adj.|ออกสีเหลือง|adj","yelp|v.|ร้องเอ๋ง (สุนัข)|verbs","yen|n.|เงินเยนญี่ปุ่น, ความอยาก|work","yeoman|n.|เกษตรกรอิสระ|people","yes-man|n.|คนประจบสอพลอ|people",
+                "yesteryear|n.|ปีกลาย, อดีตที่ผ่านมา|nature","yew|n.|ต้นยู|nature","yielding|adj.|ที่ยอมตาม, อ่อนนุ่ม|adj","yip|v.|เห่าเสียงแหลม|verbs","yodel|v.|ร้องเพลงแบบโยเดล|verbs",
+                "yogi|n.|ผู้ฝึกโยคะ|people","yoke|n.|แอก, ภาระผูกพัน|work","yokel|n.|คนบ้านนอก (คำแสลง)|people","yonder|adv.|ที่โน่น, ไกลออกไป|travel","yore|n.|กาลครั้งก่อน|nature",
+                "youngish|adj.|ค่อนข้างหนุ่มสาว|adj","yourselves|pron.|ตัวพวกคุณเอง|people","youth hostel|n.|ที่พักราคาประหยัดสำหรับเยาวชน|travel","yowl|v.|ร้องโหยหวน|verbs","yucca|n.|ต้นยัคคา|nature",
+                "yuck|interj.|แหวะ (แสดงความรังเกียจ)|food","yucky|adj.|น่าขยะแขยง, ไม่อร่อย|adj","yuletide|n.|เทศกาลคริสต์มาส|daily","yachtsman|n.|นักแล่นเรือยอชต์|people","yachting|n.|การแล่นเรือยอชต์|travel",
+                "yahoo|n.|คนหยาบคาย|people","yammering|n.|เสียงบ่น|daily","yankee|n.|ชาวอเมริกัน|people","yardage|n.|ความยาวเป็นหลา|daily","yardarm|n.|ปลายเพลาใบเรือ|travel",
+                "yarn-spinner|n.|นักเล่านิทาน|people","yarrow|n.|ต้นยาร์โรว์ (สมุนไพร)|nature","yaw|v.|หันเห (เรือ/เครื่องบิน)|travel","yawning|adj.|ที่อ้ากว้าง|adj","year-end|n.|ปลายปี|work",
+                "year-round|adj.|ตลอดทั้งปี|nature","yearner|n.|ผู้โหยหา|people","yearningly|adv.|อย่างโหยหา|daily","yeast infection|n.|การติดเชื้อรา|health","yellow fever|n.|โรคไข้เหลือง|health",
+                "yellow pages|n.|สมุดหน้าเหลือง|work","yellowbelly|n.|คนขี้ขลาด|people","yelping|n.|เสียงร้องแหลม|nature","yeomanry|n.|ชนชั้นเกษตรกร|people","yestereve|n.|เมื่อวานตอนเย็น|nature",
+                "yes-or-no|adj.|ที่ต้องตอบว่าใช่หรือไม่ใช่|adj","yeti|n.|มนุษย์หิมะเยติ|nature","yield curve|n.|เส้นอัตราผลตอบแทน|work","yieldingly|adv.|อย่างยอมจำนน|daily","yin and yang|n.|หยินและหยาง|people",
+                "yippee|interj.|ไชโย (แสดงความดีใจ)|daily","yob|n.|อันธพาลวัยรุ่น|people","yogic|adj.|เกี่ยวกับโยคะ|health","yokemate|n.|เพื่อนร่วมงานหนัก|people","yolk sac|n.|ถุงไข่แดง|nature",
+                "young-at-heart|adj.|หัวใจยังวัยรุ่น|adj","youngling|n.|สัตว์หรือคนอายุน้อย|nature","youthfulness|n.|ความอ่อนเยาว์|people","yowl|n.|เสียงหอน|nature","ytterbium|n.|ธาตุอิตเทอร์เบียม|tech"
+            ],
+            Z: [
+                "zebra|n.|ม้าลาย|nature","zero|n.|ศูนย์ (0)|tech","zone|n.|เขต, โซน|travel","zoo|n.|สวนสัตว์|travel","zoom|v.|ซูม, ขยายภาพ, พุ่งไปอย่างเร็ว|tech",
+                "zucchini|n.|ซูกินี (แตงกวาฝรั่ง)|food","zeal|n.|ความกระตือรือร้นอย่างแรงกล้า|people","zealous|adj.|กระตือรือร้นอย่างยิ่ง|adj","zenith|n.|จุดสูงสุด|nature","zephyr|n.|สายลมอ่อนๆ|nature",
+                "zest|n.|ความกระตือรือร้น, ผิวส้ม/มะนาว|food","zigzag|n.|เส้นซิกแซก, คดเคี้ยว|travel","zinc|n.|สังกะสี|health","zip|n.|ซิป, รหัสไปรษณีย์|daily","zipper|n.|ซิปเสื้อผ้า|daily",
+                "zodiac|n.|จักรราศี|nature","zombie|n.|ซอมบี้, ผีดิบ|daily","zoology|n.|สัตววิทยา|tech","zoologist|n.|นักสัตววิทยา|people","zoom lens|n.|เลนส์ซูม|tech",
+                "zany|adj.|ตลกขบขันแบบบ้าๆ บอๆ|adj","zealot|n.|ผู้คลั่งไคล้|people","zealously|adv.|อย่างกระตือรือร้น|daily","zebra crossing|n.|ทางม้าลาย|travel","zeitgeist|n.|จิตวิญญาณแห่งยุคสมัย|people",
+                "zen|n.|นิกายเซน, ความสงบทางใจ|people","zero-sum|adj.|ที่ฝ่ายหนึ่งได้อีกฝ่ายต้องเสีย|work","zestful|adj.|มีชีวิตชีวา, กระปรี้กระเปร่า|adj","zesty|adj.|รสจัดจ้าน, สดชื่น|food","zillion|n.|จำนวนมหาศาล|daily",
+                "zinc oxide|n.|ซิงก์ออกไซด์ (กันแดด)|health","zing|n.|ความมีชีวิตชีวา, เสียงหวีด|daily","zinger|n.|คำพูดเจ็บแสบ, มุกเด็ด|people","zinnia|n.|ดอกบานชื่น|nature","zip code|n.|รหัสไปรษณีย์|daily",
+                "zippy|adj.|ว่องไว, กระฉับกระเฉง|adj","zircon|n.|เพทาย (อัญมณี)|daily","zither|n.|พิณฝรั่ง|daily","zonal|adj.|แบ่งตามเขต|travel","zonked|adj.|เหนื่อยล้าหมดแรง|adj",
+                "zookeeper|n.|ผู้ดูแลสวนสัตว์|people","zoological|adj.|เกี่ยวกับสัตววิทยา|tech","zoom in|v.|ซูมเข้า (ขยายภาพ)|tech","zoom out|v.|ซูมออก (ย่อภาพ)|tech","zucchini bread|n.|ขนมปังซูกินี|food",
+                "zulu|n.|ชาวซูลู|people","zygote|n.|ไซโกต (เซลล์เริ่มต้นสิ่งมีชีวิต)|health","zymurgy|n.|วิชาการหมักบ่ม|food","zabaglione|n.|ขนมหวานอิตาเลียน|food","zaftig|adj.|อวบอิ่มมีน้ำมีนวล|adj",
+                "zamboni|n.|รถปรับผิวลานน้ำแข็ง|travel","zanyism|n.|ความตลกขบขัน|people","zap|v.|ยิง, ทำลายอย่างรวดเร็ว|verbs","zealotry|n.|ความคลั่งไคล้|people","zebrawood|n.|ไม้ลายม้าลาย|nature",
+                "zebu|n.|วัวซีบู (วัวมีโหนก)|nature","zed|n.|ตัวอักษร Z (แบบอังกฤษ)|tech","zelkova|n.|ต้นเซลโควา|nature","zenana|n.|เขตฝ่ายในของบ้านในอินเดีย|travel","zenithal|adj.|ที่อยู่จุดสูงสุด|adj",
+                "zeolite|n.|แร่ซีโอไลต์|nature","zero hour|n.|เวลาเริ่มต้นปฏิบัติการสำคัญ|work","zero in|v.|เล็งเป้าหมายไปที่|verbs","zero-emission|adj.|ที่ปล่อยมลพิษเป็นศูนย์|nature","zero-tolerance|n.|นโยบายไม่อดทนต่อความผิด|work",
+                "zestfully|adv.|อย่างกระตือรือร้น|daily","zestiness|n.|ความสดชื่นมีชีวิตชีวา|food","zeugma|n.|โวหารภาพพจน์แบบหนึ่ง|tech","zibeline|n.|ขนสัตว์เซเบิล|daily","ziggurat|n.|ซิกกูแรต (วิหารโบราณ)|travel",
+                "zigzagging|adj.|ที่คดเคี้ยวไปมา|adj","zillionaire|n.|มหาเศรษฐีพันล้าน|people","zincification|n.|การชุบสังกะสี|work","zine|n.|นิตยสารทำมือขนาดเล็ก|tech","zingy|adj.|น่าตื่นเต้น, รสจัด|adj",
+                "zinnia flower|n.|ดอกบานชื่น|nature","zip-line|n.|ซิปไลน์ (โหนสลิง)|travel","zipped|adj.|ที่รูดซิปแล้ว, บีบอัดไฟล์|tech","zipping|n.|การรูดซิป|daily","zirconia|n.|เพชรสังเคราะห์เซอร์โคเนีย|daily",
+                "zirconium|n.|ธาตุเซอร์โคเนียม|tech","ziti|n.|เส้นพาสต้าแบบหลอด|food","zloty|n.|สกุลเงินซลอตีของโปแลนด์|work","zoetrope|n.|เครื่องฉายภาพเคลื่อนไหวโบราณ|tech","zoic|adj.|เกี่ยวกับสัตว์|nature",
+                "zombie-like|adj.|เหมือนซอมบี้|adj","zonation|n.|การแบ่งเขตตามธรรมชาติ|nature","zoned|adj.|ที่แบ่งเขตไว้แล้ว|travel","zonk|v.|หลับเป็นตาย|verbs","zoogeography|n.|สัตวภูมิศาสตร์|tech",
+                "zooid|n.|สิ่งมีชีวิตขนาดเล็ก|nature","zoonosis|n.|โรคติดต่อจากสัตว์สู่คน|health","zoophobia|n.|โรคกลัวสัตว์|health","zooplankton|n.|แพลงก์ตอนสัตว์|nature","zori|n.|รองเท้าแตะญี่ปุ่น|daily"
+            ]
+        };
+
+        // =========================================================================
+        // 3. โครงสร้างข้อมูลหลัก & การจัดการ LocalStorage
+        // =========================================================================
+        const STORAGE_KEYS = {
+            FAVORITES: 'engthai_pro_favorites_v2',
+            MASTERED: 'engthai_pro_mastered_v2',
+            CUSTOM_WORDS: 'engthai_pro_custom_words_v2',
+            API_CACHE: 'engthai_pro_api_cache_v2',
+            THEME: 'engthai_pro_theme_v2',
+            ACCENT: 'engthai_pro_accent_v2',
+            SPEED: 'engthai_pro_speed_v2'
+        };
+
+        let VOCAB_LIST = [];
+        let LETTER_COUNTS = {};
+
+        let state = {
+            mode: 'dictionary',
+            searchQuery: '',
+            selectedCategory: 'all',
+            selectedLetter: 'ALL',
+            statusFilter: 'all',
+            currentPage: 1,
+            pageSize: 50,
+
+            // User data
+            favorites: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]')),
+            mastered: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.MASTERED) || '[]')),
+            customWords: JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_WORDS) || '[]'),
+            apiCache: JSON.parse(localStorage.getItem(STORAGE_KEYS.API_CACHE) || '{}'),
+
+            // Voice settings
+            accent: localStorage.getItem(STORAGE_KEYS.ACCENT) || 'en-US',
+            speechRate: parseFloat(localStorage.getItem(STORAGE_KEYS.SPEED) || '1.0'),
+
+            // Flashcard state
+            fcDeck: [],
+            fcIndex: 0,
+            fcFlipped: false,
+
+            // Active Modal Word
+            modalWordObj: null,
+            modalApiData: null
+        };
+
+        function buildDatabase() {
+            VOCAB_LIST = [];
+            LETTER_COUNTS = {};
+            let idCounter = 1;
+
+            // 1. Load built-in A-Z 2,600+ words
+            for (const [letter, items] of Object.entries(COMPACT_VOCAB_AZ)) {
+                LETTER_COUNTS[letter] = items.length;
+                items.forEach(raw => {
+                    const [word, pos, meaning, cat] = raw.split('|');
+                    if (word && meaning) {
+                        VOCAB_LIST.push({
+                            id: idCounter++,
+                            word: word.trim(),
+                            pos: (pos || 'n.').trim(),
+                            meaning: meaning.trim(),
+                            category: (cat || 'daily').trim(),
+                            letter: letter,
+                            isCustom: false
+                        });
+                    }
+                });
+            }
+
+            // 2. Load user-saved custom words from online search
+            state.customWords.forEach(cw => {
+                const firstLetter = cw.word[0].toUpperCase();
+                if (LETTER_COUNTS[firstLetter] !== undefined) {
+                    LETTER_COUNTS[firstLetter]++;
+                }
+                VOCAB_LIST.unshift({
+                    id: cw.id,
+                    word: cw.word,
+                    pos: cw.pos,
+                    meaning: cw.meaning,
+                    category: 'daily',
+                    letter: firstLetter,
+                    isCustom: true
+                });
+            });
+        }
+
+        function saveUserProgress() {
+            localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify([...state.favorites]));
+            localStorage.setItem(STORAGE_KEYS.MASTERED, JSON.stringify([...state.mastered]));
+            updateStatsUI();
+        }
+
+        function saveApiCache() {
+            // จำกัดขนาด Cache ไม่ให้เกิน 300 คำเพื่อถนอม LocalStorage
+            const keys = Object.keys(state.apiCache);
+            if (keys.length > 300) {
+                delete state.apiCache[keys[0]];
+            }
+            localStorage.setItem(STORAGE_KEYS.API_CACHE, JSON.stringify(state.apiCache));
+        }
+
+        // =========================================================================
+        // 4. ระบบเสียงอ่านอัจฉริยะ (Dual Audio Engine: Native MP3 + Web Speech API)
+        // =========================================================================
+        let availableVoices = [];
+        let currentAudioElement = null;
+
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        async function playWordAudio(word, btnElement = null) {
+            // หยุดเสียงเก่าทั้งหมดก่อน
+            if (currentAudioElement) {
+                currentAudioElement.pause();
+                currentAudioElement = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (btnElement) btnElement.classList.add('audio-playing');
+            const cleanup = () => { if (btnElement) btnElement.classList.remove('audio-playing'); };
+
+            // ตรวจสอบว่ามีไฟล์เสียงเจ้าของภาษาใน Cache หรือไม่ (เฉพาะตอนความเร็ว 1.0x)
+            const lowerWord = word.toLowerCase().trim();
+            const cached = state.apiCache[lowerWord];
+            if (cached && cached.audioUrl && state.speechRate === 1.0) {
+                try {
+                    const audio = new Audio(cached.audioUrl);
+                    currentAudioElement = audio;
+                    audio.onended = cleanup;
+                    audio.onerror = () => speakWithTTS(word, cleanup);
+                    await audio.play();
+                    return;
+                } catch (e) {
+                    // Fallback to TTS
+                }
+            }
+
+            // ใช้ Web Speech API (รองรับทั้ง US/UK และปรับความเร็วได้)
+            speakWithTTS(word, cleanup);
+        }
+
+        function speakWithTTS(text, onEndCallback = null) {
+            if (!('speechSynthesis' in window)) {
+                showToast('เบราว์เซอร์ไม่รองรับเสียงอ่าน', 'error');
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = state.accent;
+            utterance.rate = state.speechRate;
+
+            if (availableVoices.length > 0) {
+                const exactVoice = availableVoices.find(v => v.lang === state.accent && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Daniel')));
+                const langVoice = availableVoices.find(v => v.lang.startsWith(state.accent.substring(0, 5)));
+                if (exactVoice) utterance.voice = exactVoice;
+                else if (langVoice) utterance.voice = langVoice;
+            }
+
+            utterance.onend = () => { if (onEndCallback) onEndCallback(); };
+            utterance.onerror = () => { if (onEndCallback) onEndCallback(); };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function setAccent(accent) {
+            state.accent = accent;
+            localStorage.setItem(STORAGE_KEYS.ACCENT, accent);
+            const btnUs = document.getElementById('btn-accent-us');
+            const btnUk = document.getElementById('btn-accent-uk');
+            if (accent === 'en-US') {
+                btnUs.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+                btnUk.className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition';
+                showToast('สำเนียง: US English 🇺🇸');
+            } else {
+                btnUk.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+                btnUs.className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition';
+                showToast('สำเนียง: UK English 🇬🇧');
+            }
+        }
+
+        function toggleSpeed() {
+            const speeds = [1.0, 0.75, 0.5];
+            const nextIdx = (speeds.indexOf(state.speechRate) + 1) % speeds.length;
+            state.speechRate = speeds[nextIdx];
+            localStorage.setItem(STORAGE_KEYS.SPEED, state.speechRate);
+            document.getElementById('speed-label').textContent = `${state.speechRate}x`;
+            showToast(`ความเร็วเสียงอ่าน: ${state.speechRate}x`);
+        }
+
+        // =========================================================================
+        // 5. การเชื่อมต่อ Free Dictionary API + Auto-Translate Fallback
+        // =========================================================================
+        async function fetchWordDetailsFromAPI(word) {
+            const cleanWord = word.toLowerCase().trim();
+            if (state.apiCache[cleanWord]) {
+                return state.apiCache[cleanWord];
+            }
+
+            try {
+                const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`);
+                if (!res.ok) throw new Error('Not found in Free Dictionary API');
+                const data = await res.json();
+                const entry = data[0];
+
+                // Extract IPA Phonetic
+                let ipa = entry.phonetic || '';
+                if (!ipa && entry.phonetics) {
+                    const pWithText = entry.phonetics.find(p => p.text);
+                    if (pWithText) ipa = pWithText.text;
+                }
+
+                // Extract Native Audio URL (prefer US or UK matching user accent)
+                let audioUrl = '';
+                if (entry.phonetics && entry.phonetics.length > 0) {
+                    const targetTag = state.accent === 'en-GB' ? '-uk' : '-us';
+                    const matchedAudio = entry.phonetics.find(p => p.audio && p.audio.includes(targetTag));
+                    const anyAudio = entry.phonetics.find(p => p.audio && p.audio.length > 0);
+                    audioUrl = matchedAudio ? matchedAudio.audio : (anyAudio ? anyAudio.audio : '');
+                }
+
+                // Extract Meanings, Definitions, Examples & Synonyms
+                const meanings = [];
+                const synonymsSet = new Set();
+
+                if (entry.meanings) {
+                    entry.meanings.forEach(m => {
+                        if (m.synonyms) m.synonyms.forEach(s => synonymsSet.add(s));
+                        const defs = (m.definitions || []).slice(0, 2).map(d => {
+                            if (d.synonyms) d.synonyms.forEach(s => synonymsSet.add(s));
+                            return {
+                                definition: d.definition,
+                                example: d.example || ''
+                            };
+                        });
+                        meanings.push({
+                            partOfSpeech: m.partOfSpeech,
+                            definitions: defs
+                        });
+                    });
+                }
+
+                const parsed = {
+                    word: entry.word,
+                    ipa: ipa,
+                    audioUrl: audioUrl,
+                    meanings: meanings,
+                    synonyms: [...synonymsSet].slice(0, 8),
+                    timestamp: Date.now()
+                };
+
+                state.apiCache[cleanWord] = parsed;
+                saveApiCache();
+                return parsed;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        // แปลคำศัพท์ใหม่เป็นภาษาไทยอัตโนมัติ (MyMemory Free Translation API Fallback)
+        async function fetchThaiTranslationFallback(word) {
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|th`);
+                const data = await res.json();
+                if (data && data.responseData && data.responseData.translatedText) {
+                    return data.responseData.translatedText;
+                }
+            } catch (e) {
+                // ignore
+            }
+            return 'คำศัพท์จากพจนานุกรมออนไลน์';
+        }
+
+        // =========================================================================
+        // 6. การแสดงผลโหมดพจนานุกรม (Pagination + Real-time Filter)
+        // =========================================================================
+        function renderFilters() {
+            // 1. Category Pills
+            const catContainer = document.getElementById('category-filters');
+            catContainer.innerHTML = Object.entries(CATEGORY_META).map(([key, meta]) => {
+                const isActive = state.selectedCategory === key;
+                const cls = isActive
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                return `
+                    <button onclick="selectCategory('${key}')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition ${cls}">
+                        <i class="fa-solid ${meta.icon}"></i>
+                        <span>${meta.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Alphabet A-Z Bar with counts
+            const alphaContainer = document.getElementById('alphabet-filters');
+            const letters = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+            alphaContainer.innerHTML = letters.map(letter => {
+                const isActive = state.selectedLetter === letter;
+                const count = letter === 'ALL' ? VOCAB_LIST.length : (LETTER_COUNTS[letter] || 0);
+                const cls = isActive
+                    ? 'bg-indigo-600 text-white font-bold shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600';
+                return `
+                    <button onclick="selectLetter('${letter}')" class="px-2.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1 ${cls}">
+                        <span>${letter === 'ALL' ? 'ทั้งหมด' : letter}</span>
+                        <span class="text-[10px] opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function getFilteredVocab() {
+            const q = state.searchQuery.toLowerCase().trim();
+            return VOCAB_LIST.filter(item => {
+                if (state.selectedCategory !== 'all' && item.category !== state.selectedCategory) return false;
+                if (state.selectedLetter !== 'ALL' && item.letter !== state.selectedLetter) return false;
+                if (state.statusFilter === 'favorites' && !state.favorites.has(item.id)) return false;
+                if (state.statusFilter === 'mastered' && !state.mastered.has(item.id)) return false;
+                if (state.statusFilter === 'unmastered' && state.mastered.has(item.id)) return false;
+
+                if (q) {
+                    return item.word.toLowerCase().includes(q) || item.meaning.toLowerCase().includes(q);
+                }
+                return true;
+            });
+        }
+
+        function renderDictionary() {
+            const filtered = getFilteredVocab();
+            const totalItems = filtered.length;
+            document.getElementById('result-count').textContent = totalItems.toLocaleString();
+
+            const grid = document.getElementById('vocab-grid');
+            const emptyState = document.getElementById('empty-state');
+            const pagination = document.getElementById('pagination-controls');
+
+            if (totalItems === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                document.getElementById('empty-search-term').textContent = state.searchQuery || '...';
+                pagination.innerHTML = '';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Pagination Slice
+            const totalPages = Math.ceil(totalItems / state.pageSize);
+            if (state.currentPage > totalPages) state.currentPage = 1;
+            const startIdx = (state.currentPage - 1) * state.pageSize;
+            const pageItems = filtered.slice(startIdx, startIdx + state.pageSize);
+
+            grid.innerHTML = pageItems.map(item => {
+                const isFav = state.favorites.has(item.id);
+                const isMastered = state.mastered.has(item.id);
+                const cachedApi = state.apiCache[item.word.toLowerCase()];
+                const ipaBadge = cachedApi && cachedApi.ipa ? `<span class="text-xs font-mono text-slate-400">${cachedApi.ipa}</span>` : '';
+                const safeWord = item.word.replace(/'/g, "\\'");
+
+                return `
+                <div onclick="openWordModal(${item.id})" class="group cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-4 border ${isMastered ? 'border-emerald-200 dark:border-emerald-800/60' : 'border-slate-200/80 dark:border-slate-700/80'} shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-2.5">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-sans group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                                    ${item.word}
+                                </h3>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 text-[11px] font-mono">
+                                    ${item.pos}
+                                </span>
+                                ${ipaBadge}
+                            </div>
+
+                            <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                                <button onclick="playWordAudio('${safeWord}', this)" title="ฟังเสียงคำศัพท์" class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 flex items-center justify-center transition">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                                <button onclick="toggleFavorite(${item.id})" title="ติดดาว" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition ${isFav ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}">
+                                    <i class="fa-solid fa-star text-xs"></i>
+                                </button>
+                                <button onclick="toggleMastered(${item.id})" title="จำได้แล้ว" class="w-8 h-8 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition ${isMastered ? 'text-emerald-500' : 'text-slate-300 dark:text-slate-600'}">
+                                    <i class="fa-solid fa-circle-check text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-base font-semibold text-indigo-600 dark:text-indigo-400 mt-1">
+                            ${item.meaning}
+                        </p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-700/50 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>${CATEGORY_META[item.category]?.name.split('(')[0].trim() || 'ทั่วไป'}</span>
+                        <span class="text-indigo-500/80 group-hover:underline flex items-center gap-1">
+                            ดูรายละเอียด & ตัวอย่าง <i class="fa-solid fa-angle-right"></i>
+                        </span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const container = document.getElementById('pagination-controls');
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = `
+                <button onclick="goToPage(1)" ${state.currentPage === 1 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                    หน้าแรก
+                </button>
+                <button onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">
+                    หน้า ${state.currentPage} / ${totalPages}
+                </span>
+                <button onclick="goToPage(${state.currentPage + 1})" ${state.currentPage === totalPages ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button onclick="goToPage(${totalPages})" ${state.currentPage === totalPages ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+                    หน้าสุดท้าย
+                </button>
+            `;
+        }
+
+        // Filter Actions
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            state.searchQuery = input.value;
+            state.currentPage = 1;
+            const clearBtn = document.getElementById('btn-clear-search');
+            if (state.searchQuery.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+            renderDictionary();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            handleSearch();
+        }
+
+        function selectCategory(catKey) {
+            state.selectedCategory = catKey;
+            state.currentPage = 1;
+            renderFilters();
+            renderDictionary();
+        }
+
+        function selectLetter(letter) {
+            state.selectedLetter = letter;
+            state.currentPage = 1;
+            renderFilters();
+            renderDictionary();
+        }
+
+        function setStatusFilter(status) {
+            state.statusFilter = status;
+            state.currentPage = 1;
+            ['all', 'favorites', 'unmastered', 'mastered'].forEach(s => {
+                const btn = document.getElementById(`filter-status-${s}`);
+                if (s === status) {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-600 text-white whitespace-nowrap transition';
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 whitespace-nowrap transition flex items-center gap-1.5';
+                }
+            });
+            renderDictionary();
+        }
+
+        function resetAllFilters() {
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('btn-clear-search').classList.add('hidden');
+            state.selectedCategory = 'all';
+            state.selectedLetter = 'ALL';
+            setStatusFilter('all');
+            renderFilters();
+            renderDictionary();
+        }
+
+        function changePageSize() {
+            state.pageSize = parseInt(document.getElementById('items-per-page').value);
+            state.currentPage = 1;
+            renderDictionary();
+        }
+
+        function goToPage(page) {
+            state.currentPage = page;
+            renderDictionary();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFavorite(id) {
+            if (state.favorites.has(id)) {
+                state.favorites.delete(id);
+                showToast('นำออกจากรายการโปรดแล้ว');
+            } else {
+                state.favorites.add(id);
+                showToast('เพิ่มลงในคำศัพท์ติดดาว ⭐');
+            }
+            saveUserProgress();
+            renderDictionary();
+        }
+
+        function toggleMastered(id) {
+            if (state.mastered.has(id)) {
+                state.mastered.delete(id);
+                showToast('ยกเลิกสถานะจำได้แล้ว');
+            } else {
+                state.mastered.add(id);
+                showToast('บันทึกว่าจำคำนี้ได้แล้ว ✅');
+            }
+            saveUserProgress();
+            renderDictionary();
+        }
+
+        // =========================================================================
+        // 7. Word Detail Modal & Live Online Search
+        // =========================================================================
+        async function openWordModal(wordId) {
+            const wordObj = VOCAB_LIST.find(w => w.id === wordId);
+            if (!wordObj) return;
+
+            state.modalWordObj = wordObj;
+            state.modalApiData = null;
+
+            const modal = document.getElementById('word-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('modal-word').textContent = wordObj.word;
+            document.getElementById('modal-pos').textContent = wordObj.pos;
+            document.getElementById('modal-ipa').textContent = '';
+            document.getElementById('modal-meaning').textContent = wordObj.meaning;
+            document.getElementById('modal-save-custom-box').classList.add('hidden');
+            document.getElementById('modal-user-actions').classList.remove('hidden');
+
+            updateModalActionButtons();
+
+            // Show Loading
+            document.getElementById('modal-loading').classList.remove('hidden');
+            document.getElementById('modal-content').classList.add('hidden');
+
+            // Fetch from API / Cache
+            const apiData = await fetchWordDetailsFromAPI(wordObj.word);
+            state.modalApiData = apiData;
+
+            renderModalApiContent(wordObj, apiData);
+        }
+
+        async function triggerLiveOnlineSearch() {
+            const rawQuery = document.getElementById('search-input').value.trim();
+            if (!rawQuery) {
+                showToast('กรุณาพิมพ์คำศัพท์ภาษาอังกฤษที่ต้องการค้นหา', 'error');
+                return;
+            }
+
+            // ตรวจสอบว่ามีในคลังแล้วหรือไม่
+            const existing = VOCAB_LIST.find(w => w.word.toLowerCase() === rawQuery.toLowerCase());
+            if (existing) {
+                openWordModal(existing.id);
+                return;
+            }
+
+            // เปิด Modal แบบ Live Search
+            const modal = document.getElementById('word-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('modal-word').textContent = rawQuery;
+            document.getElementById('modal-pos').textContent = '...';
+            document.getElementById('modal-ipa').textContent = '';
+            document.getElementById('modal-meaning').textContent = 'กำลังแปลความหมาย...';
+            document.getElementById('modal-user-actions').classList.add('hidden');
+
+            document.getElementById('modal-loading').classList.remove('hidden');
+            document.getElementById('modal-content').classList.add('hidden');
+
+            // ดึงทั้ง Dictionary API และคำแปลภาษาไทยพร้อมกัน
+            const [apiData, thaiMeaning] = await Promise.all([
+                fetchWordDetailsFromAPI(rawQuery),
+                fetchThaiTranslationFallback(rawQuery)
+            ]);
+
+            if (!apiData) {
+                document.getElementById('modal-loading').classList.add('hidden');
+                document.getElementById('modal-content').classList.remove('hidden');
+                document.getElementById('modal-meaning').textContent = thaiMeaning;
+                document.getElementById('modal-definitions').innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300">
+                        ไม่พบข้อมูลเชิงลึกเพิ่มเติมในพจนานุกรมอังกฤษ แต่คุณสามารถกดฟังเสียงอ่านหรือบันทึกคำนี้เข้าคลังได้
+                    </div>
+                `;
+                document.getElementById('modal-synonyms-box').classList.add('hidden');
+                state.modalWordObj = {
+                    id: Date.now(),
+                    word: rawQuery,
+                    pos: 'n.',
+                    meaning: thaiMeaning,
+                    isCustom: true
+                };
+                document.getElementById('modal-save-custom-box').classList.remove('hidden');
+                return;
+            }
+
+            const firstPos = apiData.meanings[0]?.partOfSpeech || 'n.';
+            state.modalWordObj = {
+                id: Date.now(),
+                word: apiData.word,
+                pos: firstPos.substring(0, 4) + '.',
+                meaning: thaiMeaning,
+                isCustom: true
+            };
+
+            document.getElementById('modal-pos').textContent = state.modalWordObj.pos;
+            document.getElementById('modal-meaning').textContent = thaiMeaning;
+            document.getElementById('modal-save-custom-box').classList.remove('hidden');
+
+            renderModalApiContent(state.modalWordObj, apiData);
+        }
+
+        function renderModalApiContent(wordObj, apiData) {
+            document.getElementById('modal-loading').classList.add('hidden');
+            document.getElementById('modal-content').classList.remove('hidden');
+
+            const defsContainer = document.getElementById('modal-definitions');
+            const synBox = document.getElementById('modal-synonyms-box');
+            const synContainer = document.getElementById('modal-synonyms');
+
+            if (!apiData || !apiData.meanings || apiData.meanings.length === 0) {
+                defsContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 text-slate-500 text-center">
+                        <p>กำลังใช้งานข้อมูลพื้นฐานแบบออฟไลน์สำหรับคำว่า <strong>${wordObj.word}</strong></p>
+                        <p class="text-xs mt-1">สามารถกดปุ่มลำโพงด้านบนเพื่อฟังเสียงอ่านได้ทันที</p>
+                    </div>
+                `;
+                synBox.classList.add('hidden');
+                return;
+            }
+
+            if (apiData.ipa) {
+                document.getElementById('modal-ipa').textContent = apiData.ipa;
+            }
+
+            defsContainer.innerHTML = apiData.meanings.map(m => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-700/60 space-y-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+                        ${m.partOfSpeech}
+                    </span>
+                    <ul class="space-y-2.5">
+                        ${m.definitions.map((d, idx) => {
+                            const safeEx = d.example ? d.example.replace(/'/g, "\\'") : '';
+                            return `
+                            <li class="space-y-1">
+                                <p class="text-slate-800 dark:text-slate-100 font-sans leading-relaxed">
+                                    <span class="font-bold text-indigo-500">${idx + 1}.</span> ${d.definition}
+                                </p>
+                                ${d.example ? `
+                                <div class="flex items-start justify-between gap-2 pl-4 border-l-2 border-indigo-300 dark:border-indigo-700">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-sans italic">"${d.example}"</p>
+                                    <button onclick="speakWithTTS('${safeEx}')" title="ฟังเสียงประโยคตัวอย่าง" class="shrink-0 w-6 h-6 rounded bg-white dark:bg-slate-800 text-indigo-500 flex items-center justify-center shadow-sm hover:bg-indigo-50">
+                                        <i class="fa-solid fa-volume-low text-[10px]"></i>
+                                    </button>
+                                </div>
+                                ` : ''}
+                            </li>
+                            `;
+                        }).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            if (apiData.synonyms && apiData.synonyms.length > 0) {
+                synBox.classList.remove('hidden');
+                synContainer.innerHTML = apiData.synonyms.map(syn => `
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-sans">
+                        ${syn}
+                    </span>
+                `).join('');
+            } else {
+                synBox.classList.add('hidden');
+            }
+
+            // อัปเดตการ์ดด้านหลังเพื่อแสดง IPA ที่โหลดมาใหม่
+            renderDictionary();
+        }
+
+        function saveCustomWordToDB() {
+            if (!state.modalWordObj) return;
+            const cw = state.modalWordObj;
+            if (VOCAB_LIST.some(w => w.word.toLowerCase() === cw.word.toLowerCase())) {
+                showToast('คำนี้อยู่ในคลังศัพท์เรียบร้อยแล้ว');
+                return;
+            }
+            state.customWords.push(cw);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_WORDS, JSON.stringify(state.customWords));
+            buildDatabase();
+            updateStatsUI();
+            renderFilters();
+            renderDictionary();
+
+            document.getElementById('modal-save-custom-box').classList.add('hidden');
+            document.getElementById('modal-user-actions').classList.remove('hidden');
+            updateModalActionButtons();
+            showToast(`บันทึกคำว่า "${cw.word}" เข้าคลังศัพท์แล้ว! 🎉`);
+        }
+
+        function closeWordModal(e) {
+            if (e && e.target !== document.getElementById('word-modal')) return;
+            const modal = document.getElementById('word-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function speakModalWord() {
+            if (!state.modalWordObj) return;
+            const btn = document.getElementById('modal-speak-btn');
+            playWordAudio(state.modalWordObj.word, btn);
+        }
+
+        function toggleModalFavorite() {
+            if (!state.modalWordObj) return;
+            toggleFavorite(state.modalWordObj.id);
+            updateModalActionButtons();
+        }
+
+        function toggleModalMastered() {
+            if (!state.modalWordObj) return;
+            toggleMastered(state.modalWordObj.id);
+            updateModalActionButtons();
+        }
+
+        function updateModalActionButtons() {
+            if (!state.modalWordObj) return;
+            const id = state.modalWordObj.id;
+            const favBtn = document.getElementById('modal-fav-btn');
+            const masterBtn = document.getElementById('modal-master-btn');
+
+            if (state.favorites.has(id)) {
+                favBtn.className = 'px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/40 border border-amber-300 text-amber-600 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition';
+            } else {
+                favBtn.className = 'px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+            }
+
+            if (state.mastered.has(id)) {
+                masterBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/40 border border-emerald-300 text-emerald-600 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition';
+            } else {
+                masterBtn.className = 'px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+            }
+        }
+
+        // =========================================================================
+        // 8. โหมดแฟลชการ์ด (Flashcards + Auto Live API Example)
+        // =========================================================================
+        function populateFlashcardFilters() {
+            const catOptGroup = document.getElementById('fc-category-options');
+            catOptGroup.innerHTML = Object.entries(CATEGORY_META)
+                .filter(([k]) => k !== 'all')
+                .map(([k, m]) => `<option value="cat:${k}">${m.name}</option>`)
+                .join('');
+
+            const letterSelect = document.getElementById('fc-letter-select');
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            letters.forEach(l => {
+                const opt = document.createElement('option');
+                opt.value = l;
+                opt.textContent = `ตัวอักษร ${l} (${LETTER_COUNTS[l] || 0} คำ)`;
+                letterSelect.appendChild(opt);
+            });
+        }
+
+        function initFlashcardDeck() {
+            const deckType = document.getElementById('fc-deck-select').value;
+            const letterVal = document.getElementById('fc-letter-select').value;
+
+            let deck = VOCAB_LIST.filter(item => {
+                if (letterVal !== 'ALL' && item.letter !== letterVal) return false;
+                if (deckType === 'unmastered') return !state.mastered.has(item.id);
+                if (deckType === 'favorites') return state.favorites.has(item.id);
+                if (deckType.startsWith('cat:')) {
+                    return item.category === deckType.split(':')[1];
+                }
+                return true;
+            });
+
+            state.fcDeck = deck;
+            state.fcIndex = 0;
+            state.fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            if (state.fcDeck.length <= 1) return;
+            for (let i = state.fcDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [state.fcDeck[i], state.fcDeck[j]] = [state.fcDeck[j], state.fcDeck[i]];
+            }
+            state.fcIndex = 0;
+            state.fcFlipped = false;
+            renderFlashcard();
+            showToast('สุ่มลำดับการ์ดคำศัพท์เรียบร้อย 🔀');
+        }
+
+        async function renderFlashcard() {
+            const cardWrapper = document.getElementById('fc-card-wrapper');
+            const emptyState = document.getElementById('fc-empty');
+            const controls = document.getElementById('fc-controls');
+            const counter = document.getElementById('fc-counter');
+            const progressBar = document.getElementById('fc-progress-bar');
+
+            if (state.fcDeck.length === 0) {
+                cardWrapper.classList.add('hidden');
+                controls.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                counter.textContent = '0 / 0';
+                progressBar.style.width = '0%';
+                return;
+            }
+
+            cardWrapper.classList.remove('hidden');
+            controls.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            const current = state.fcDeck[state.fcIndex];
+            const cardInner = document.getElementById('fc-card-inner');
+
+            if (state.fcFlipped) cardInner.classList.add('rotate-y-180');
+            else cardInner.classList.remove('rotate-y-180');
+
+            // Progress
+            const total = state.fcDeck.length;
+            const currentNum = state.fcIndex + 1;
+            counter.textContent = `${currentNum} / ${total}`;
+            progressBar.style.width = `${(currentNum / total) * 100}%`;
+
+            // Front
+            document.getElementById('fc-category-badge').textContent = CATEGORY_META[current.category]?.name.split('(')[0].trim() || 'ทั่วไป';
+            document.getElementById('fc-pos').textContent = current.pos;
+            document.getElementById('fc-word').textContent = current.word;
+            document.getElementById('fc-ipa').textContent = '';
+
+            // Back
+            document.getElementById('fc-back-word').textContent = current.word;
+            document.getElementById('fc-back-pos').textContent = `(${current.pos})`;
+            document.getElementById('fc-back-ipa').textContent = '';
+            document.getElementById('fc-meaning').textContent = current.meaning;
+            document.getElementById('fc-api-def').textContent = 'กำลังดึงคำอธิบายและตัวอย่างประโยค...';
+            document.getElementById('fc-example-en').textContent = '';
+
+            // Favorite & Mastered UI
+            const favBtn = document.getElementById('fc-fav-btn');
+            favBtn.className = state.favorites.has(current.id)
+                ? 'w-10 h-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-xl text-amber-400 transition'
+                : 'w-10 h-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-xl text-slate-300 transition';
+
+            const masterBtn = document.getElementById('fc-master-btn');
+            const masterText = document.getElementById('fc-master-text');
+            if (state.mastered.has(current.id)) {
+                masterBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 border-2 border-emerald-500 bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition-all';
+                masterText.textContent = 'จำคำนี้ได้แล้ว (Mastered)';
+            } else {
+                masterBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600 transition-all';
+                masterText.textContent = 'ทำเครื่องหมายว่า "จำได้แล้ว"';
+            }
+
+            // ดึงข้อมูลเสริมจาก Free Dictionary API มาใส่ในการ์ดแบบเบื้องหลัง
+            const apiData = await fetchWordDetailsFromAPI(current.word);
+            // ตรวจสอบว่าผู้ใช้ยังไม่กดเปลี่ยนไปการ์ดอื่น
+            if (state.fcDeck[state.fcIndex]?.id === current.id) {
+                if (apiData) {
+                    if (apiData.ipa) {
+                        document.getElementById('fc-ipa').textContent = apiData.ipa;
+                        document.getElementById('fc-back-ipa').textContent = apiData.ipa;
+                    }
+                    const firstDef = apiData.meanings[0]?.definitions[0];
+                    if (firstDef) {
+                        document.getElementById('fc-api-def').textContent = firstDef.definition;
+                        document.getElementById('fc-example-en').textContent = firstDef.example ? `"${firstDef.example}"` : '';
+                    } else {
+                        document.getElementById('fc-api-def').textContent = 'ไม่มีคำอธิบายเพิ่มเติม';
+                    }
+                } else {
+                    document.getElementById('fc-api-def').textContent = `หมวดหมู่: ${CATEGORY_META[current.category]?.name || 'ทั่วไป'}`;
+                }
+            }
+        }
+
+        function flipFlashcard() {
+            if (state.fcDeck.length === 0) return;
+            state.fcFlipped = !state.fcFlipped;
+            const cardInner = document.getElementById('fc-card-inner');
+            if (state.fcFlipped) cardInner.classList.add('rotate-y-180');
+            else cardInner.classList.remove('rotate-y-180');
+        }
+
+        function nextFlashcard() {
+            if (state.fcDeck.length === 0) return;
+            state.fcFlipped = false;
+            state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            if (state.fcDeck.length === 0) return;
+            state.fcFlipped = false;
+            state.fcIndex = (state.fcIndex - 1 + state.fcDeck.length) % state.fcDeck.length;
+            renderFlashcard();
+        }
+
+        function speakCurrentFcWord() {
+            if (state.fcDeck.length === 0) return;
+            playWordAudio(state.fcDeck[state.fcIndex].word);
+        }
+
+        function speakCurrentFcExample() {
+            const exText = document.getElementById('fc-example-en').textContent.replace(/"/g, '').trim();
+            if (exText) {
+                speakWithTTS(exText);
+            } else {
+                speakCurrentFcWord();
+            }
+        }
+
+        function toggleCurrentFcFavorite() {
+            if (state.fcDeck.length === 0) return;
+            toggleFavorite(state.fcDeck[state.fcIndex].id);
+            renderFlashcard();
+        }
+
+        function toggleCurrentFcMastered() {
+            if (state.fcDeck.length === 0) return;
+            toggleMastered(state.fcDeck[state.fcIndex].id);
+            renderFlashcard();
+        }
+
+        // =========================================================================
+        // 9. การสลับโหมด, Theme, สถิติ และคีย์ลัด
+        // =========================================================================
+        function switchMode(mode) {
+            state.mode = mode;
+            const viewDict = document.getElementById('view-dictionary');
+            const viewFc = document.getElementById('view-flashcard');
+            const tabDict = document.getElementById('tab-dict');
+            const tabFc = document.getElementById('tab-flashcard');
+
+            if (mode === 'dictionary') {
+                viewDict.classList.remove('hidden');
+                viewFc.classList.add('hidden');
+                tabDict.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+                tabFc.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+                renderDictionary();
+            } else {
+                viewDict.classList.add('hidden');
+                viewFc.classList.remove('hidden');
+                tabFc.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition-all';
+                tabDict.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+                initFlashcardDeck();
+            }
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-total').textContent = VOCAB_LIST.length.toLocaleString();
+            document.getElementById('stat-mastered').textContent = state.mastered.size.toLocaleString();
+            document.getElementById('stat-favorites').textContent = state.favorites.size.toLocaleString();
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon';
+                localStorage.setItem(STORAGE_KEYS.THEME, 'light');
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun';
+                localStorage.setItem(STORAGE_KEYS.THEME, 'dark');
+            }
+        }
+
+        let toastTimer;
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = type === 'error'
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeWordModal();
+            if (state.mode !== 'flashcard') return;
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
+
+            if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+            else if (e.code === 'ArrowRight') nextFlashcard();
+            else if (e.code === 'ArrowLeft') prevFlashcard();
+            else if (e.key.toLowerCase() === 's') speakCurrentFcWord();
+        });
+
+        // =========================================================================
+        // 10. เริ่มต้นระบบ (App Boot)
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            buildDatabase();
+
+            if (state.accent === 'en-GB') setAccent('en-GB');
+            document.getElementById('speed-label').textContent = `${state.speechRate}x`;
+
+            updateStatsUI();
+            renderFilters();
+            renderDictionary();
+            populateFlashcardFilters();
+        });
+    </script>
+</body>
+</html>
